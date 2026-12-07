@@ -118,7 +118,7 @@ a{color:var(--slate);text-decoration:underline;text-decoration-color:#48658155;t
 .pad{padding:1.25rem}.muted{color:var(--mute)}.hide{display:none!important}
 .btn{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:.42rem .8rem;border-radius:10px;font-weight:600;font-size:12.5px;cursor:pointer;transition:background .15s,border-color .15s}
 .btn:hover{background:var(--sand);border-color:#d6ccbd}.btn.pri{background:var(--terra);border-color:var(--terra);color:#fff}.btn.pri:hover{background:#a84a33}
-.btn.danger{color:var(--terra)}.btn.sm{padding:.28rem .6rem;font-size:12px}
+.btn.apply{padding:.5rem 1rem;font-size:13px;box-shadow:0 2px 8px -2px #C2593F80}a.btn,a.btn:hover{text-decoration:none}.btn.pri:hover{color:#fff}.btn.danger{color:var(--terra)}.btn.sm{padding:.28rem .6rem;font-size:12px}
 .inp,.sel,.txt{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.42rem .65rem;font:inherit;font-size:13px;color:var(--ink)}
 .inp:focus,.sel:focus,.txt:focus{border-color:var(--terra);outline:none;box-shadow:0 0 0 3px #C2593F1f}
 .txt{resize:vertical;line-height:1.5}
@@ -223,6 +223,8 @@ function payLabel(v){const u=String(v.payUnit||'');if(v.salMin==null&&v.salMax==
 const wmOf=v=>/hybrid/i.test(v.workModel)?'Hybrid':/remote/i.test(v.workModel)?'Remote':'On-site';
 const etOf=v=>/part/i.test(v.empType)?'Part-time (≥20h)':/full/i.test(v.empType)?'Full-time':'Temp / contract / freelance';
 const dateOf=v=>{const m=String(v.datePosted||'').match(/\d{4}-\d{2}-\d{2}/);return m?m[0]:'';};
+const applyUrls=j=>[...new Set(j.v.map(v=>v.applyUrl).filter(u=>/^https?:/i.test(u||'')))];
+const applyBtns=j=>{const u=applyUrls(j);return u.map((x,i)=>`<a class="btn pri apply" href="${esc(x)}" target="_blank" rel="noopener noreferrer" title="Opens the application page in a new tab">${i?'Apply (2nd posting)':'Apply'} ↗</a>`).join('')||'<span class="chip bB">No apply link</span>';};
 const isClock=j=>j.v.some(v=>etOf(v)!=='Full-time');
 
 /* ===================== state + migration ===================== */
@@ -396,8 +398,8 @@ function renderJobList(){
   $('#jobCount').textContent=`Showing ${L.length} of ${DATA.jobs.length} roles`;
   $('#jobList').innerHTML=L.length?L.map(j=>{const v=P(j);const alt=j.v.length>1?`<span class="chip" title="Appears in both research passes">2 records merged</span>`:'';
     return `<div class="job" data-job="${j.id}"><div class="score ${BAND[v.band]}">${v.score}</div>
-    <div class="min-w-0"><button class="serif text-[1.08rem] text-left" style="background:none;border:0;padding:0;cursor:pointer;color:var(--ink)" data-open-job="${j.id}">${esc(v.company)}</button>
-      <div class="text-[13px]">${esc(v.title)}</div>
+    <div class="min-w-0"><div class="flex flex-wrap items-start justify-between gap-2"><div class="min-w-0"><button class="serif text-[1.08rem] text-left" style="background:none;border:0;padding:0;cursor:pointer;color:var(--ink)" data-open-job="${j.id}">${esc(v.company)}</button>
+      <div class="text-[13px]">${esc(v.title)}</div></div><div class="flex gap-2 flex-wrap flex-none">${applyBtns(j)}<button class="btn" data-open-job="${j.id}">Details</button></div></div>
       <div class="flex flex-wrap gap-1.5 mt-1.5"><span class="chip ${BAND[v.band]}">Band ${v.band}</span>${j.disguised?`<span class="chip bT">★ Disguised A · raw ${v.rawScore}</span>`:''}<span class="chip mono">${esc(payLabel(v))}</span><span class="chip">${esc(wmOf(v))}</span><span class="chip">${esc(etOf(v))}</span><span class="chip">${esc(v.zone||'')}</span><span class="chip">${esc(String(v.optStatus||'').replace(/_/g,' '))}</span>${v.aas===false?'<span class="chip bB">Bachelor’s needed</span>':'<span class="chip bA">AAS ok</span>'}${alt}</div></div>
     <div class="ctl">${ctlHTML('j',j.id)}</div></div>`;}).join(''):'<div class="pad muted">No roles match these filters. Clear a filter or two to widen the list.</div>';
 }
@@ -420,7 +422,7 @@ function verHTML(v,multi){
   <p class="mt-2 mb-0">${lnk(v.applyUrl,'Open application')} ${v.careersUrl?' · '+lnk(v.careersUrl,'Careers page'):''} ${v.contact?' · Contact: '+esc(v.contact):''}</p></div>`;
 }
 function openJob(id){const j=JOB[id],v=P(j);
-  $('#dTitle').innerHTML=`<div class="flex gap-2 items-center flex-wrap"><span class="chip ${BAND[v.band]}">Band ${v.band}</span>${j.disguised?'<span class="chip bT">★ Disguised Band A</span>':''}<span class="mono muted text-[12px]">${j.id} · ${j.oldIds.join(' / ')}</span></div><h3 class="serif text-[1.35rem] m-0 mt-1">${esc(v.company)}</h3><div class="text-[13px] muted">${esc(v.title)} · ${esc(v.address)} · ${esc(wmOf(v))} · ${esc(payLabel(v))}</div>`;
+  $('#dTitle').innerHTML=`<div class="flex gap-2 items-center flex-wrap"><span class="chip ${BAND[v.band]}">Band ${v.band}</span>${j.disguised?'<span class="chip bT">★ Disguised Band A</span>':''}<span class="mono muted text-[12px]">${j.id} · ${j.oldIds.join(' / ')}</span></div><h3 class="serif text-[1.35rem] m-0 mt-1">${esc(v.company)}</h3><div class="text-[13px] muted">${esc(v.title)} · ${esc(v.address)} · ${esc(wmOf(v))} · ${esc(payLabel(v))}</div><div class="flex gap-2 flex-wrap mt-2">${applyBtns(j)}</div>`;
   const cons=j.contactIds.map(r=>CON[r]);
   $('#dBody').innerHTML=`<div class="card pad"><h4 class="serif m-0 mb-2">Track this role</h4><div class="grid gap-2 sm:grid-cols-2">${ctlHTML('j',id)}</div></div>
    ${j.v.map(x=>verHTML(x,j.v.length>1)).join('')}
@@ -509,7 +511,7 @@ function renderCompliance(){
   <div class="grid gap-4 md:grid-cols-2 mt-3">${cl.map(({c,j})=>{const v=j?P(j):null;return `<div class="card pad"><div class="flex justify-between gap-2"><div><div class="serif text-[1.05rem]">${esc(c?c.employer:v.company)}</div><div class="text-[13px]">${esc(c?c.role:v.title)}</div></div>${c?`<span class="chip bA">${esc(c.status)}</span>`:'<span class="chip bB">From scored roles</span>'}</div>
     <div class="grid2 mt-2">${[['Pay',c?c.pay:payLabel(v)],['Hours',c?c.hours:(v.hours||v.empType)],['Type',v?v.empType:'']].filter(r=>r[1]).map(r=>`<div class="fact"><span>${r[0]}</span><b>${esc(r[1])}</b></div>`).join('')}</div>
     ${c?`<p class="text-[13px] mt-2 mb-0">${esc(c.duties)}</p>`:`<p class="text-[13px] mt-2 mb-0">${esc(v.urgency||'')}</p>`}
-    <div class="flex flex-wrap gap-2 mt-2 text-[13px]">${lnk(c?c.url:v.applyUrl,'Open posting')}${j?`<button class="btn sm" data-open-job="${j.id}">Open in tracker</button>`:''}</div></div>`;}).join('')}</div>
+    <div class="flex flex-wrap gap-2 mt-2 text-[13px]">${(()=>{const u=c?c.url:v.applyUrl;return /^https?:/i.test(u||'')?`<a class="btn pri apply" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Apply ↗</a>`:'';})()}${j?`<button class="btn sm" data-open-job="${j.id}">Open in tracker</button>`:''}</div></div>`;}).join('')}</div>
   <div class="card pad mt-4" style="border-color:#C2593F55"><b>Unpaid internship exclusion.</b> KHAITE’s Spring 2027 Technical Design, Product Development &amp; Production RTW internships are explicitly unpaid and restricted to enrolled students receiving college credit. They are excluded from the main dataset and cannot serve as paid post-graduation OPT clock-stoppers.</div></div>
   <div class="mt-6"><h3 class="serif text-[1.3rem] m-0">Manual verification queue (${DATA.manual.length})</h3><p class="muted m-0 max-w-3xl">Quarantined because automated checks were blocked. Open each in a browser before applying.</p><div class="grid gap-4 md:grid-cols-2 mt-3">${DATA.manual.map(m=>`<div class="card pad"><div class="flex justify-between gap-2"><div class="serif text-[1.05rem]">${esc(m.company)}</div><span class="chip bB mono">${esc(m.id)}</span></div><div class="text-[13px] mt-1">${esc(m.role)}</div><p class="text-[13px] muted mt-1 mb-1">${esc(m.reason)}</p>${lnk(m.url,'Inspect posting')}</div>`).join('')}</div></div>`;
   renderLedger();
