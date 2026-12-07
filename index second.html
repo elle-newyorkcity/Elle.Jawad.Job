@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NYC Fashion OPT Command Center — Dec 6, 2026 Refresh</title>
+  <!-- Chosen Palette: Warm Editorial Linen & Garment Slate -->
+  <!-- Application Structure Plan: Designed a task-oriented, five-view interactive dashboard ("Command Center") rather than a linear document scroll. Users open onto an Executive Overview & Compliance Radar (highlighting the 3 urgent OPT/confidentiality alerts, key metrics, and visual score/pay/audit charts), then switch seamlessly across five dedicated workspaces: (1) Verified Jobs Explorer (J039-J049) with side-by-side interactive dossier inspection and tailored pitch copying, (2) 20-Lead 1-Click Browser Verification Queue, (3) 35-Contact Outreach Directory (ROW-253-ROW-287) with 10 custom scripts and 3 universal templates, (4) Interactive 7-Day Playbook & Fast-Apply Priority Queue with persistent checklist state, and (5) H-1B/PERM Compliance Intelligence & 59-Posting Audit Ledger. This structure prioritizes immediate operational action, cross-linking between jobs and contacts, and zero cognitive overload. -->
+  <!-- Visualization & Content Choices: 1. Band & Score Distribution (Horizontal Bar Chart, Chart.js Canvas) -> Inform & Compare match quality across J039-J049 -> Hover tooltips & band filter sync -> Clearly shows 7 Band A roles and 89.9 mean score. 2. Annualized Pay Range Comparison (Floating Bar Chart, Chart.js Canvas) -> Compare compensation ceilings ($45.8K-$85K) against the $60K target floor -> Interactive hover showing hourly/annual equivalents -> Highlights strong Band A pay floor. 3. 59-Listing Weekly Audit Funnel (Doughnut Chart, Chart.js Canvas) -> Inform on data hygiene (11 verified, 20 queued, 9 live duplicates merged, 19 excluded) -> Interactive legend/tooltip -> Confirms strict gate enforcement. All visuals use Chart.js Canvas or structured Tailwind HTML/Unicode badges; NO SVG or Mermaid JS used. -->
+  <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1F2421;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 300px;
+      max-height: 400px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 330px;
+      }
+    }
+    .nav-pill.active {
+      background-color: #2C3E50;
+      color: #FFFFFF;
+      border-color: #2C3E50;
+    }
+    .card-surface {
+      background-color: #FFFFFF;
+      border: 1px solid #E6E0D6;
+    }
+    .subtle-surface {
+      background-color: #F4F0E8;
+      border: 1px solid #E6E0D6;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background-color: #D2C9BA;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-100 selection:text-stone-900">
+
+  <header class="sticky top-0 z-30 border-b border-[#E6E0D6] bg-[#FAF8F5]/95 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#B85D3B]">
+            <span>&#9670; Weekly Search Refresh</span>
+            <span>&bull;</span>
+            <span>Dec 6, 2026 Baseline Delta</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[#1F2421]">
+            NYC Fashion &amp; Technical Design OPT Command Center
+          </h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="px-2.5 py-1 rounded-full bg-[#EFECE6] text-[#2C3E50] font-medium border border-[#DED7CA]">
+            Candidate: Elle Otgonbayar (FIT AAS '26)
+          </span>
+          <span id="headerProgressBadge" class="px-2.5 py-1 rounded-full bg-[#E6F2EE] text-[#265C4B] font-semibold border border-[#C3DFD6]">
+            0 / 11 New Jobs Applied
+          </span>
+          <button onclick="resetProgress()" class="px-2.5 py-1 rounded-full bg-white hover:bg-stone-100 text-stone-600 border border-[#DED7CA] transition" title="Reset saved checklist progress">
+            &#8634; Reset State
+          </button>
+        </div>
+      </div>
+
+      <nav class="mt-3 flex items-center gap-2 overflow-x-auto pb-1 custom-scroll" aria-label="Primary sections">
+        <button data-tab="overview" class="nav-pill active whitespace-nowrap px-3.5 py-1.5 rounded-lg text-sm font-medium border border-[#DED7CA] bg-white text-stone-700 hover:bg-stone-100 transition">
+          1. Overview &amp; Alerts
+        </button>
+        <button data-tab="jobs" class="nav-pill whitespace-nowrap px-3.5 py-1.5 rounded-lg text-sm font-medium border border-[#DED7CA] bg-white text-stone-700 hover:bg-stone-100 transition">
+          2. Verified Jobs (J039–J049)
+        </button>
+        <button data-tab="leads" class="nav-pill whitespace-nowrap px-3.5 py-1.5 rounded-lg text-sm font-medium border border-[#DED7CA] bg-white text-stone-700 hover:bg-stone-100 transition">
+          3. 20 Fresh Board Leads
+        </button>
+        <button data-tab="outreach" class="nav-pill whitespace-nowrap px-3.5 py-1.5 rounded-lg text-sm font-medium border border-[#DED7CA] bg-white text-stone-700 hover:bg-stone-100 transition">
+          4. Contacts (ROW-253–287) &amp; Scripts
+        </button>
+        <button data-tab="playbook" class="nav-pill whitespace-nowrap px-3.5 py-1.5 rounded-lg text-sm font-medium border border-[#DED7CA] bg-white text-stone-700 hover:bg-stone-100 transition">
+          5. 7-Day Playbook &amp; Priority
+        </button>
+        <button data-tab="compliance" class="nav-pill whitespace-nowrap px-3.5 py-1.5 rounded-lg text-sm font-medium border border-[#DED7CA] bg-white text-stone-700 hover:bg-stone-100 transition">
+          6. H-1B/OPT &amp; Audit Ledger
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+
+    <!-- SECTION 1: OVERVIEW & ALERTS -->
+    <section id="tab-overview" class="tab-panel space-y-6">
+      <div class="card-surface rounded-xl p-5 sm:p-6 shadow-sm">
+        <h2 class="text-lg font-bold text-[#1F2421] mb-2">Executive Synthesis &amp; Strategic Context</h2>
+        <p class="text-sm text-stone-700 leading-relaxed">
+          This interactive workspace synthesizes your December 6, 2026 weekly search refresh beyond the December 3 baseline (<span class="font-semibold">J001–J038</span> and <span class="font-semibold">ROW-001–ROW-252</span>). Across <span class="font-semibold">59 audited postings</span>, <span class="font-semibold">11 newly verified roles (J039–J049)</span> cleared all hard gates with a mean score of <span class="font-semibold">89.9/100</span>, <span class="font-semibold">72.7% direct-employer share</span>, and <span class="font-semibold">100% FIT AAS degree acceptance</span>. Alongside <span class="font-semibold">35 new verified contacts (ROW-253–ROW-287)</span> and <span class="font-semibold">20 one-click browser verification leads</span>, this dashboard surfaces three urgent OPT and confidentiality alerts before you submit applications.
+        </p>
+      </div>
+
+      <!-- KPI Row -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="card-surface rounded-xl p-4 shadow-sm">
+          <div class="text-xs font-semibold uppercase tracking-wide text-stone-500">New Verified Jobs</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span class="text-2xl sm:text-3xl font-bold text-[#2C3E50]">11</span>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-[#E6F2EE] text-[#265C4B]">7 Band A &bull; 89.9 Avg</span>
+          </div>
+          <p class="mt-1.5 text-xs text-stone-600">J039–J049 &bull; 100% AAS eligible, Zone A Manhattan</p>
+        </div>
+
+        <div class="card-surface rounded-xl p-4 shadow-sm">
+          <div class="text-xs font-semibold uppercase tracking-wide text-stone-500">New Verified Contacts</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span class="text-2xl sm:text-3xl font-bold text-[#2C3E50]">+35</span>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-[#EFECE6] text-[#2C3E50]">287 Total Directory</span>
+          </div>
+          <p class="mt-1.5 text-xs text-stone-600">ROW-253–287 &bull; Closes Macy's, KnitWell &amp; Bombas gaps</p>
+        </div>
+
+        <div class="card-surface rounded-xl p-4 shadow-sm">
+          <div class="text-xs font-semibold uppercase tracking-wide text-stone-500">1-Click Lead Queue</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span class="text-2xl sm:text-3xl font-bold text-[#2C3E50]">20</span>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">16 FT/Hyb &bull; 4 PT/FIT</span>
+          </div>
+          <p class="mt-1.5 text-xs text-stone-600">Staged for browser JD check &amp; clock-stopper verification</p>
+        </div>
+
+        <div class="card-surface rounded-xl p-4 shadow-sm">
+          <div class="text-xs font-semibold uppercase tracking-wide text-stone-500">Audit Hygiene (59 Total)</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span class="text-2xl sm:text-3xl font-bold text-[#2C3E50]">28</span>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-rose-50 text-rose-800 border border-rose-200">9 Merged &bull; 19 Cut</span>
+          </div>
+          <p class="mt-1.5 text-xs text-stone-600">Zero duplicate IDs created; 19 closed/gated removed</p>
+        </div>
+      </div>
+
+      <!-- Three Immediate Operational & Compliance Alerts -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-bold text-[#1F2421]">&#9888; Three Immediate Compliance &amp; Operational Alerts</h3>
+          <span class="text-xs text-stone-500">Review prior to applying</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-xl p-4 bg-[#FDF4F2] border border-[#EBC7BF]">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#A63D26]">1. OPT Hard-Gate Alert</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded bg-white text-[#A63D26] border border-[#EBC7BF]">BCI Brands</span>
+            </div>
+            <h4 class="mt-2 font-bold text-sm text-[#1F2421]">Verify Workable Permanent-Status Screen</h4>
+            <p class="mt-1.5 text-xs text-stone-700 leading-relaxed">
+              BCI Brands' Workable application for Assistant Designer, Dresses (<code class="bg-white px-1 rounded">0EE0401E39</code>) explicitly asks if work authorization is based on citizenship or permanent residency. Inspect the Workable form and verify OPT acceptance via <span class="font-semibold">bcicontact@bcibrands.com (ROW-089)</span> before prepping for <span class="font-semibold">J043</span> ($70K–$80K), <span class="font-semibold">J037</span>, or <span class="font-semibold">J038</span>.
+            </p>
+          </div>
+
+          <div class="rounded-xl p-4 bg-[#FDF8EE] border border-[#EAD6AA]">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#9A6715]">2. Confidentiality Alert</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded bg-white text-[#9A6715] border border-[#EAD6AA]">463 7th Ave</span>
+            </div>
+            <h4 class="mt-2 font-bold text-sm text-[#1F2421]">Same-Building Overlap with InMocean</h4>
+            <p class="mt-1.5 text-xs text-stone-700 leading-relaxed">
+              <span class="font-semibold">IHL Group's</span> certified FY2025 H-1B disclosure lists its office at <span class="font-semibold">463 7th Avenue, 3rd Floor</span>—the exact building as your current employer, InMocean (<span class="font-semibold">463 Seventh Ave</span>). Request a video first screen via <span class="font-semibold">hr@ihlgroup.com (ROW-263)</span> when pursuing <span class="font-semibold">J045</span> ($65K–$80K) to avoid lobby/elevator overlap.
+            </p>
+          </div>
+
+          <div class="rounded-xl p-4 bg-[#F3F6FA] border border-[#C8D6E5]">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#2C3E50]">3. OPT Hours Floor Alert</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded bg-white text-[#2C3E50] border border-[#C8D6E5]">Pepper &amp; PT</span>
+            </div>
+            <h4 class="mt-2 font-bold text-sm text-[#1F2421]">Confirm &ge;20 Hours/Week in Writing</h4>
+            <p class="mt-1.5 text-xs text-stone-700 leading-relaxed">
+              <span class="font-semibold">Pepper's</span> $40–$60/hr Part-Time Design Assistant listing caps hours at <em>"up to 20 hours per week"</em> (and its Workable link is unavailable), while <span class="font-semibold">Atrium #413715 (J047)</span> notes 3–4 days/wk. Standard F-1 OPT requires <span class="font-semibold">at least 20 hrs/wk</span>—verify guaranteed &ge;20h or stack with a second degree-related role.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Charts Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="card-surface rounded-xl p-5 shadow-sm flex flex-col">
+          <div class="mb-3">
+            <h3 class="text-sm font-bold text-[#1F2421]">Match Score &amp; Band Distribution (J039–J049)</h3>
+            <p class="text-xs text-stone-500 mt-0.5">7 Band A (90–100), 3 Band B (85–89), 1 Band C (80–84). Hover bars for core &amp; category breakdown.</p>
+          </div>
+          <div class="chart-container flex-1">
+            <canvas id="scoreChart"></canvas>
+          </div>
+        </div>
+
+        <div class="card-surface rounded-xl p-5 shadow-sm flex flex-col">
+          <div class="mb-3">
+            <h3 class="text-sm font-bold text-[#1F2421]">Annualized Pay Ranges vs. $60K Target</h3>
+            <p class="text-xs text-stone-500 mt-0.5">Floating range bars ($K/yr) across disclosed roles (J042 FIT Portal undisclosed).</p>
+          </div>
+          <div class="chart-container flex-1">
+            <canvas id="payChart"></canvas>
+          </div>
+        </div>
+
+        <div class="card-surface rounded-xl p-5 shadow-sm flex flex-col">
+          <div class="mb-3">
+            <h3 class="text-sm font-bold text-[#1F2421]">Weekly Audit Funnel (59 Postings Reviewed)</h3>
+            <p class="text-xs text-stone-500 mt-0.5">Strict deduplication &amp; gate enforcement prevented duplicate IDs or ineligible entries.</p>
+          </div>
+          <div class="chart-container flex-1">
+            <canvas id="auditChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: VERIFIED JOBS (J039-J049) -->
+    <section id="tab-jobs" class="tab-panel hidden space-y-6">
+      <div class="card-surface rounded-xl p-5 sm:p-6 shadow-sm">
+        <h2 class="text-lg font-bold text-[#1F2421] mb-2">New Verified Job Postings (J039–J049, Score &ge;80/100)</h2>
+        <p class="text-sm text-stone-700 leading-relaxed">
+          Every listing in this section was verified against full job text, scored under your 100-point rubric (&ge;80 overall, &ge;20/30 core technical overlap, zero rounding up), and deduplicated against <span class="font-semibold">J001–J038</span>. Click any role in the list below to inspect its full scoring breakdown, verbatim JD evidence, specific gaps/warnings, cross-linked outreach contacts, and ready-to-copy tailored outreach pitch.
+        </p>
+      </div>
+
+      <!-- Filter Controls -->
+      <div class="card-surface rounded-xl p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-stone-500 uppercase mr-1">Filter Band:</span>
+          <button data-band="ALL" class="band-filter px-3 py-1 rounded-md text-xs font-semibold bg-[#2C3E50] text-white">All (11)</button>
+          <button data-band="A" class="band-filter px-3 py-1 rounded-md text-xs font-semibold bg-[#F4F0E8] text-stone-700 hover:bg-stone-200">Band A: 90–100 (7)</button>
+          <button data-band="B" class="band-filter px-3 py-1 rounded-md text-xs font-semibold bg-[#F4F0E8] text-stone-700 hover:bg-stone-200">Band B: 85–89 (3)</button>
+          <button data-band="C" class="band-filter px-3 py-1 rounded-md text-xs font-semibold bg-[#F4F0E8] text-stone-700 hover:bg-stone-200">Band C: 80–84 (1)</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="jobTypeFilter" class="text-xs rounded-md border border-[#DED7CA] bg-white px-2.5 py-1.5 text-stone-700 focus:outline-none">
+            <option value="ALL">All Employment Types</option>
+            <option value="FT">Direct Full-Time (8)</option>
+            <option value="Temp">W-2 Temp Agency (3)</option>
+          </select>
+          <input id="jobSearchInput" type="text" placeholder="Search company, title, skill..." class="text-xs rounded-md border border-[#DED7CA] bg-white px-3 py-1.5 text-stone-800 w-48 sm:w-56 focus:outline-none focus:border-[#2C3E50]" />
+        </div>
+      </div>
+
+      <!-- Split Master-Detail Workspace -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left List -->
+        <div id="jobsListContainer" class="lg:col-span-5 space-y-2.5 max-h-[780px] overflow-y-auto pr-1 custom-scroll"></div>
+
+        <!-- Right Dossier Inspector -->
+        <div id="jobDossierPanel" class="lg:col-span-7 card-surface rounded-xl p-5 sm:p-6 shadow-sm sticky top-28">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 20 FRESH BOARD LEADS -->
+    <section id="tab-leads" class="tab-panel hidden space-y-6">
+      <div class="card-surface rounded-xl p-5 sm:p-6 shadow-sm">
+        <h2 class="text-lg font-bold text-[#1F2421] mb-2">High-Priority Fresh Board Leads &amp; Clock-Stoppers (20 Active Leads)</h2>
+        <p class="text-sm text-stone-700 leading-relaxed">
+          These twenty active NYC/NJ postings surfaced with strong pay or category alignment, but truncated requirement text on aggregator cards (omitting verbatim education or work-authorization clauses). Under strict anti-fabrication rules, none were padded into <span class="font-semibold">J039–J049</span>. Use this 1-click queue to open each posting in your browser, verify full requirements/hours, and check off completed reviews.
+        </p>
+      </div>
+
+      <div class="card-surface rounded-xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button data-leadcat="ALL" class="lead-filter px-3 py-1 rounded-md text-xs font-semibold bg-[#2C3E50] text-white">All Leads (20)</button>
+          <button data-leadcat="FT_HYBRID" class="lead-filter px-3 py-1 rounded-md text-xs font-semibold bg-[#F4F0E8] text-stone-700 hover:bg-stone-200">A. Full-Time, Hybrid &amp; Contract (16)</button>
+          <button data-leadcat="FIT_PT" class="lead-filter px-3 py-1 rounded-md text-xs font-semibold bg-[#F4F0E8] text-stone-700 hover:bg-stone-200">B. FIT Portal &amp; PT Clock-Stoppers (4)</button>
+        </div>
+        <input id="leadSearchInput" type="text" placeholder="Filter 20 leads by company, pay, zone..." class="text-xs rounded-md border border-[#DED7CA] bg-white px-3 py-1.5 text-stone-800 w-full sm:w-64 focus:outline-none" />
+      </div>
+
+      <div class="card-surface rounded-xl overflow-hidden shadow-sm">
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-[#E6E0D6] text-left text-xs">
+            <thead class="bg-[#F4F0E8] text-stone-700 font-semibold uppercase tracking-wider">
+              <tr>
+                <th class="px-3 py-3 w-10">Done</th>
+                <th class="px-3 py-3"># / Group</th>
+                <th class="px-3 py-3">Company &amp; Role</th>
+                <th class="px-3 py-3">Pay / Schedule</th>
+                <th class="px-3 py-3">Zone</th>
+                <th class="px-3 py-3">Verification &amp; OPT Check</th>
+                <th class="px-3 py-3 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="leadsTableBody" class="divide-y divide-[#EFECE6] bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="subtle-surface rounded-xl p-4 text-xs text-stone-700">
+        <span class="font-bold text-[#1F2421]">Secondary Watchlist Follow-Ups (No Full JDs Surfaced Yet):</span>
+        Centric Brands Hybrid Assistant Technical Designer (NY) &bull; KnitWell Group Assistant Designer Dresses/Skirts ($53K–$54K) &bull; Gap Inc. Assistant Designer Handbags ($57.5K–$71.9K, NY 10013) &bull; Golden Touch Group Assistant Designer Girls' Apparel ($55K–$60K) &bull; Unnamed NYC Assistant CAD Designer ($60K–$70K, posted 2d ago) &bull; Unnamed FT Design Assistant on FIT Symplicity supporting VP of Design (expires Jan 10, 2027) &bull; Moda Operandi Apparel Merchandising Assistant ($23–$27/hr, Brooklyn — verify product/spec duties for OPT relatedness).
+      </div>
+    </section>
+
+    <!-- SECTION 4: OUTREACH DIRECTORY & SCRIPTS -->
+    <section id="tab-outreach" class="tab-panel hidden space-y-6">
+      <div class="card-surface rounded-xl p-5 sm:p-6 shadow-sm">
+        <h2 class="text-lg font-bold text-[#1F2421] mb-2">New Outreach Directory (ROW-253–ROW-287) &amp; Ready-to-Send Scripts</h2>
+        <p class="text-sm text-stone-700 leading-relaxed">
+          This sweep expands your verified contact directory from 252 to <span class="font-semibold">287 contacts</span>, closing major blind spots at <span class="font-semibold">Macy's (J019)</span>, <span class="font-semibold">KnitWell Group (J020, J032)</span>, <span class="font-semibold">Nautica (J025)</span>, and <span class="font-semibold">Bombas (J033)</span> while adding entry points at Christian Siriano, Li &amp; Fung, One Step Up, The Levy Group, Nordstrom, and Boll &amp; Branch. All outreach scripts strictly preserve your experience boundaries (InMocean = swimwear garment construction &amp; multi-style management; JS Group = draping &amp; spec sheets; FIT portfolio = tech packs, Illustrator flats, BOMs, fabric/color standards) and include your verbatim OPT sentence.
+        </p>
+      </div>
+
+      <!-- Universal Copy-Paste Templates -->
+      <div class="card-surface rounded-xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-[#1F2421]">3 Universal Copy-Paste Outreach Templates</h3>
+            <p class="text-xs text-stone-500">Plain, positive OPT wording ready for recruiter emails, 300-character LinkedIn notes, and FIT alumni requests.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="universalTemplatesGrid"></div>
+      </div>
+
+      <!-- Top 10 Custom Priority Scripts -->
+      <div class="card-surface rounded-xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-[#1F2421]">Top 10 Custom Contact Scripts (Cold Note &lt;110w + Day-7 Follow-Up &lt;60w)</h3>
+            <p class="text-xs text-stone-500">Select a priority target to view and copy both the initial outreach note and Day-7 follow-up.</p>
+          </div>
+          <select id="scriptSelector" class="text-xs font-medium rounded-lg border border-[#DED7CA] bg-[#FAF8F5] px-3 py-2 text-stone-800 focus:outline-none"></select>
+        </div>
+        <div id="customScriptDisplay" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Full 35-Contact Directory Table -->
+      <div class="space-y-3">
+        <div class="card-surface rounded-xl p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold text-stone-500 uppercase">Contact Filter:</span>
+            <button data-ctype="ALL" class="ctype-filter px-2.5 py-1 rounded text-xs font-semibold bg-[#2C3E50] text-white">All (35)</button>
+            <button data-ctype="Hiring manager" class="ctype-filter px-2.5 py-1 rounded text-xs font-semibold bg-[#F4F0E8] text-stone-700 hover:bg-stone-200">Hiring Managers (27)</button>
+            <button data-ctype="FIT" class="ctype-filter px-2.5 py-1 rounded text-xs font-semibold bg-[#F4F0E8] text-stone-700 hover:bg-stone-200">FIT Alumni / Faculty (3)</button>
+            <button data-ctype="Company inbox" class="ctype-filter px-2.5 py-1 rounded text-xs font-semibold bg-[#F4F0E8] text-stone-700 hover:bg-stone-200">Public Inboxes (3)</button>
+            <button data-ctype="LinkedJob" class="ctype-filter px-2.5 py-1 rounded text-xs font-semibold bg-[#F4F0E8] text-stone-700 hover:bg-stone-200">Linked to Open Jobs (15)</button>
+          </div>
+          <input id="contactSearchInput" type="text" placeholder="Search name, company, ROW ID, job..." class="text-xs rounded-md border border-[#DED7CA] bg-white px-3 py-1.5 text-stone-800 w-full md:w-64 focus:outline-none" />
+        </div>
+
+        <div class="card-surface rounded-xl overflow-hidden shadow-sm">
+          <div class="overflow-x-auto max-h-[600px] custom-scroll">
+            <table class="min-w-full divide-y divide-[#E6E0D6] text-left text-xs">
+              <thead class="bg-[#F4F0E8] text-stone-700 font-semibold uppercase tracking-wider sticky top-0 z-10">
+                <tr>
+                  <th class="px-3 py-3 w-10">Sent</th>
+                  <th class="px-3 py-3">Row / Band</th>
+                  <th class="px-3 py-3">Company</th>
+                  <th class="px-3 py-3">Contact &amp; Title</th>
+                  <th class="px-3 py-3">Type &amp; Channel</th>
+                  <th class="px-3 py-3">Personalization Hook</th>
+                  <th class="px-3 py-3">Linked Jobs</th>
+                </tr>
+              </thead>
+              <tbody id="contactsTableBody" class="divide-y divide-[#EFECE6] bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: 7-DAY PLAYBOOK & FAST-APPLY PRIORITY -->
+    <section id="tab-playbook" class="tab-panel hidden space-y-6">
+      <div class="card-surface rounded-xl p-5 sm:p-6 shadow-sm">
+        <h2 class="text-lg font-bold text-[#1F2421] mb-2">Fast-Apply Priority Order &amp; 7-Day Weekly Playbook (Dec 7–13, 2026)</h2>
+        <p class="text-sm text-stone-700 leading-relaxed">
+          Execute your applications and outreach in strict risk-adjusted priority order: lock in high-scoring Band A direct roles (<span class="font-semibold">J039, J040</span>) and multi-order W-2 agency pitches (<span class="font-semibold">Atrium #411456 + #413017</span>) first, conduct discreet OPT and building checks on <span class="font-semibold">BCI Brands (J043)</span> and <span class="font-semibold">IHL Group (J045)</span> on Tuesday, and clear expiring FIT Symplicity deadlines on Wednesday. Check off tasks below to save your progress locally.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 7-Day Interactive Checklist -->
+        <div class="lg:col-span-7 space-y-3" id="playbookDaysContainer"></div>
+
+        <!-- 9-Step Fast-Apply Priority Stack -->
+        <div class="lg:col-span-5 card-surface rounded-xl p-5 shadow-sm space-y-3 h-fit sticky top-28">
+          <h3 class="text-base font-bold text-[#1F2421]">Fast-Apply Priority Stack (New Additions)</h3>
+          <p class="text-xs text-stone-500">Ranked by match score, pay ceiling, OPT certainty, and deadline urgency.</p>
+          <ol id="priorityStackList" class="space-y-2.5 text-xs"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: COMPLIANCE, H-1B/PERM & AUDIT LEDGER -->
+    <section id="tab-compliance" class="tab-panel hidden space-y-6">
+      <div class="card-surface rounded-xl p-5 sm:p-6 shadow-sm">
+        <h2 class="text-lg font-bold text-[#1F2421] mb-2">H-1B / PERM Sponsorship Intelligence &amp; 59-Posting Audit Ledger</h2>
+        <p class="text-sm text-stone-700 leading-relaxed">
+          This ledger resolves the four employers queued as <em>"Pending Batch 2 Check"</em> in your December 3 baseline and adds verified DOL H-1B/PERM records for nine newly surfaced employers. Because an FIT AAS is a two-year degree, future H-1B specialty-occupation eligibility typically requires USCIS experience equivalency (~3 years of progressively specialized experience per missing bachelor's year). Below the sponsorship table, review the <span class="font-semibold">9 re-verified live index.html duplicates</span> (merged without new IDs) and <span class="font-semibold">19 confirmed closures/hard-gate exclusions</span>.
+        </p>
+      </div>
+
+      <!-- H-1B / PERM Table -->
+      <div class="card-surface rounded-xl overflow-hidden shadow-sm">
+        <div class="px-5 py-3.5 bg-[#F4F0E8] border-b border-[#E6E0D6] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-[#1F2421]">Updated Employer H-1B, PERM &amp; OPT Viability Matrix (10 Entities)</h3>
+          <span class="text-xs text-stone-600">Confirm all OPT compliance details with your FIT DSO</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-[#E6E0D6] text-left text-xs">
+            <thead class="bg-[#FAF8F5] text-stone-700 font-semibold uppercase tracking-wider">
+              <tr>
+                <th class="px-4 py-3">Employer</th>
+                <th class="px-4 py-3">OPT Immediate Viability</th>
+                <th class="px-4 py-3">Verified H-1B / PERM Filing Evidence</th>
+                <th class="px-4 py-3">H-1B Prospect (AAS)</th>
+                <th class="px-4 py-3 text-right">Record</th>
+              </tr>
+            </thead>
+            <tbody id="h1bTableBody" class="divide-y divide-[#EFECE6] bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Re-verified Live Duplicates & Closures Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="card-surface rounded-xl overflow-hidden shadow-sm">
+          <div class="px-5 py-3.5 bg-[#E6F2EE] border-b border-[#C3DFD6]">
+            <h3 class="text-sm font-bold text-[#1F2421]">Re-Verified Live Baseline Jobs (9 Merged &mdash; Zero New IDs)</h3>
+            <p class="text-xs text-stone-700 mt-0.5">Append updated verification timestamps to existing <code class="bg-white/80 px-1 rounded">v</code> arrays without renumbering. (BCI #11550733 collapsed into J043.)</p>
+          </div>
+          <div class="divide-y divide-[#EFECE6]" id="reverifiedList"></div>
+        </div>
+
+        <div class="card-surface rounded-xl overflow-hidden shadow-sm">
+          <div class="px-5 py-3.5 bg-[#FDF4F2] border-b border-[#EBC7BF] flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-[#1F2421]">Confirmed Closures &amp; Hard-Gate Exclusions (19 Postings)</h3>
+              <p class="text-xs text-stone-700 mt-0.5">Logged to prevent re-scraping dead or ineligible roles.</p>
+            </div>
+            <select id="exclusionFilter" class="text-xs rounded border border-[#EBC7BF] bg-white px-2 py-1 text-stone-700">
+              <option value="ALL">All Gates (19)</option>
+              <option value="Seniority">Seniority Gate (8)</option>
+              <option value="Unpaid">Unpaid / Non-Apparel (4)</option>
+              <option value="Closed">Confirmed Closed (2)</option>
+              <option value="Score">Score &lt;80 (2)</option>
+              <option value="Geography">Geography Gate (2)</option>
+              <option value="OPT">OPT Hard Gate (1)</option>
+            </select>
+          </div>
+          <div class="divide-y divide-[#EFECE6] max-h-[460px] overflow-y-auto custom-scroll" id="exclusionsList"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-lg bg-[#1F2421] text-white text-xs font-medium shadow-lg transition-opacity">
+    Copied to clipboard!
+  </div>
+
+  <script>
+    const JOBS_DATA = [
+      {
+        id: "J039",
+        score: 95,
+        band: "A",
+        company: "Lucky Brand (Catalyst Brands)",
+        title: "Assistant Designer, Lucky Brand Women's",
+        tier: "Tier 1",
+        model: "FT · On-site",
+        typeGroup: "FT",
+        payDisplay: "$57.2K–$68.3K/yr",
+        payMin: 57.2,
+        payMax: 68.3,
+        zone: "Zone A · NY 10001 (EST: 15m)",
+        posted: "Dec 6, 2026",
+        optStatus: "Neutral (8/10)",
+        aasStatus: "AAS OK (BA preferred)",
+        breakdown: "Core 28/30 | Title 20/20 | Cat 14/15 | Sen 15/15 | Auth 8/10 | Tools 5/5 | Prac 5/5 | Pen 0",
+        dedupeKey: "lucky brand | assistant designer - womens | new york",
+        url: "https://www.simplyhired.com/job/OOucmHeg_BMm3smXF3bSNdEiAQeg_Vqa1pe6-fMaZsN663Pds6IbiA",
+        sourceLabel: "SimplyHired",
+        linkedContacts: ["ROW-260", "ROW-261", "ROW-283"],
+        verbatim: "\"Create and update sketches, technical flats, and artwork using Adobe Illustrator... Experience or coursework in women's apparel, sportswear, denim, contemporary fashion, or related categories preferred.\" Education: \"Bachelor's degree in Fashion Design, Apparel Design, or a related field preferred.\"",
+        gapsAndStrategy: "Gaps: Familiarity with Miro and AI ideation tools (ChatGPT, Gemini, Vizcom) plus occasional travel for market/vendor meetings—confirm travel frequency during screening. Lead PDF portfolio with 'Petals of the Past' (F27 denim tech pack, flats, yoke/pocket callouts, specs, BOM) and 'Xenoflora' sportswear boards.",
+        pitch: "My FIT portfolio pairs a complete F27 denim technical package (\"Petals of the Past\") and sportswear CAD boards (\"Xenoflora\") with hands-on draping/spec work from JS Group and full-time garment construction across multiple styles at InMocean. I'm authorized to work in the US on post-completion OPT, which requires no sponsorship, petition, or cost from you, and can interview near Penn Station immediately."
+      },
+      {
+        id: "J040",
+        score: 94,
+        band: "A",
+        company: "Premier Brands Group Holdings",
+        title: "Design Assistant, Wholesale Apparel",
+        tier: "Tier 1",
+        model: "FT · On-site",
+        typeGroup: "FT",
+        payDisplay: "$55K–$60K/yr",
+        payMin: 55.0,
+        payMax: 60.0,
+        zone: "Zone A · NY 10018 (EST: 15m)",
+        posted: "Nov 24, 2026",
+        optStatus: "Neutral (8/10)",
+        aasStatus: "AAS OK (Not disclosed)",
+        breakdown: "Core 27/30 | Title 20/20 | Cat 14/15 | Sen 15/15 | Auth 8/10 | Tools 5/5 | Prac 5/5 | Pen 0",
+        dedupeKey: "premier brands group holdings | design assistant - wholesale apparel | new york",
+        url: "https://www.appone.com/MainInfoReq.asp?R_ID=7102038&B_ID=91&FID=12&Ad=749271&Refer=&ssbgcolor=&SearchScreenID=16898&CountryID=3&full=yes",
+        sourceLabel: "AppOne ATS (R_ID=7102038)",
+        linkedContacts: [],
+        verbatim: "\"Submit a resume along with CADs and sample tech packs to be considered... Assist with swatch cards and color organization. Support proto tracking and sample organization.\"",
+        gapsAndStrategy: "Trade-off: $55K–$60K sits at the bottom of your $60K–$85K target—check whether Premier's Dec 3 Women's Denim & Woven Bottoms listing ($60K) is also open on AppOne. Attach a concise 3-page PDF of Illustrator flats and a sample tech pack alongside your resume as requested.",
+        pitch: "I have attached Adobe Illustrator CAD flats and a sample tech pack from my FIT Apparel Design portfolio alongside my resume, backed by full-time Garment District experience managing garment construction across styles at InMocean and draping/spec sheets at JS Group. I'm authorized to work in the US on post-completion OPT, which requires no sponsorship, petition, or cost from you."
+      },
+      {
+        id: "J041",
+        score: 93,
+        band: "A",
+        company: "G-III Apparel Group",
+        title: "Assistant Designer (PLM / Donna Karan & BCBG Suits)",
+        tier: "Tier 1",
+        model: "FT · On-site",
+        typeGroup: "FT",
+        payDisplay: "$28.85–$31.25/hr ($60K–$65K)",
+        payMin: 60.0,
+        payMax: 65.0,
+        zone: "Zone A · 512 7th Ave (EST: 10m)",
+        posted: "Indexed Live",
+        optStatus: "Neutral · 8 NYC H-1Bs",
+        aasStatus: "AAS OK (BA or equiv exp)",
+        breakdown: "Core 27/30 | Title 20/20 | Cat 13/15 | Sen 15/15 | Auth 8/10 | Tools 5/5 | Prac 5/5 | Pen 0",
+        dedupeKey: "g-iii apparel group | assistant designer - plm donna karan bcbg suits | new york",
+        url: "https://www.builtinnyc.com/job/assistant-designer-plm-donna-karan-bcbg-suits/11307526",
+        sourceLabel: "Built In NYC (#11307526)",
+        linkedContacts: ["ROW-060", "ROW-215", "ROW-216", "ROW-217"],
+        verbatim: "\"Qualifications: Bachelor's degree in Fashion Design or equivalent experience. 1+ years of experience in apparel design. Proficiency in Adobe Illustrator & Photoshop CS, Microsoft Excel... Knowledge of garment construction, fabric, and trim sourcing.\"",
+        gapsAndStrategy: "Caveats: Dec 3 watchlist noted Donna Karan/BCBG as closed—confirm active req status on G-III's portal even though Built In NYC #11307526 & Indeed show no removal banner. Tailored suiting is lighter in portfolio; foreground woven construction, trim/fabric standards, and T&A pacing.",
+        pitch: "Working two blocks away on Seventh Avenue as an Assistant Technical Designer at InMocean after draping and spec work at JS Group, I bring Adobe Illustrator/Photoshop design packages, fabric/trim standards, and T&A calendar execution to G-III's womenswear team. I'm authorized to work in the US on post-completion OPT, which requires no sponsorship, petition, or cost from you."
+      },
+      {
+        id: "J042",
+        score: 92,
+        band: "A",
+        company: "Rare Editions for Girls (Star Children's Dress)",
+        title: "Technical Design Asst",
+        tier: "Tier 1",
+        model: "FT · On-site",
+        typeGroup: "FT",
+        payDisplay: "Not disclosed (Pay-transparency gap)",
+        payMin: null,
+        payMax: null,
+        zone: "Zone A · Manhattan (EST: 15m)",
+        posted: "Nov 4, 2026 (Exp Dec 21)",
+        optStatus: "Neutral (8/10)",
+        aasStatus: "AAS OK (FIT Portal)",
+        breakdown: "Core 29/30 | Title 20/20 | Cat 12/15 | Sen 15/15 | Auth 8/10 | Tools 5/5 | Prac 3/5 | Pen 0",
+        dedupeKey: "rare editions for girls | technical design assistant | new york",
+        url: "https://careerandinternship.fitnyc.edu/jobs/rare-editions-for-girls-star-childrens-dress-co-inc-technical-design-asst/",
+        sourceLabel: "FIT Career Portal",
+        linkedContacts: ["ROW-056"],
+        verbatim: "\"Measure development, fit, and production samples against established specifications... Assist in preparing and updating technical packages, measurement charts, and construction details.\"",
+        gapsAndStrategy: "Salary is omitted on public FIT preview—verify pay >=$55K inside FIT Symplicity before Dec 21 deadline. Stay transparent on children's/juniors' grading principles while anchoring on POM measurement rigor and JS Group dress draping/spec sheets.",
+        pitch: "As a May 2026 FIT Fashion Design graduate currently working in garment construction across multiple styles at InMocean following dress draping and spec-sheet experience at JS Group, I can step directly into measuring samples, updating tech packs, and tracking fit comments for Rare Editions. I'm authorized to work in the US on post-completion OPT, which requires no sponsorship, petition, or cost from you."
+      },
+      {
+        id: "J043",
+        score: 92,
+        band: "A",
+        company: "BCI Brands",
+        title: "Associate Technical Designer",
+        tier: "Tier 1",
+        model: "FT · On-site",
+        typeGroup: "FT",
+        payDisplay: "$70K–$80K/yr",
+        payMin: 70.0,
+        payMax: 80.0,
+        zone: "Zone A · 530 7th Ave (EST: 15m)",
+        posted: "Refreshed Dec 5, 2026",
+        optStatus: "VERIFY OPT* (6/10)",
+        aasStatus: "AAS OK (Cert/Equiv listed)",
+        breakdown: "Core 30/30 | Title 20/20 | Cat 14/15 | Sen 12/15 | Auth 6/10 | Tools 5/5 | Prac 5/5 | Pen 0",
+        dedupeKey: "bci brands | associate technical designer | new york",
+        url: "https://www.builtinnyc.com/job/associate-technical-designer/12243939",
+        sourceLabel: "Built In NYC (#12243939)",
+        linkedContacts: ["ROW-011", "ROW-062", "ROW-089"],
+        verbatim: "\"Responsible for initial tech-packs, measurement, construction, sample tech-packs and production tech-packs. Measure all samples to make sure they arrive on spec... Attend all fittings with designer and take detailed notes.\" Education: \"Bachelor's degree in Fashion Design or Certification in Apparel Manufacturing, Design, Patternmaking, or equivalent.\"",
+        gapsAndStrategy: "OPT ALERT: BCI's separate Workable Dresses application screens for permanent U.S. status (citizenship/PR). Inspect Workable form first; if permanent-status screening appears, email bcicontact@bcibrands.com (ROW-089) to verify OPT acceptance before interview prep. Also tagged 'Mid level'.",
+        pitch: "Working one block away on Seventh Avenue as an Assistant Technical Designer at InMocean after draping and spec-sheet work at JS Group, I produce clean initial-to-production tech packs, measurement checks, and fitting notes across womenswear silhouettes. I'm authorized to work in the US on post-completion OPT, which requires no sponsorship, petition, or cost from you."
+      },
+      {
+        id: "J044",
+        score: 91,
+        band: "A",
+        company: "Atrium Staffing",
+        title: "Sourcing Assistant – Product Development (#411456)",
+        tier: "Tier 1",
+        model: "Temp W-2 · Hybrid",
+        typeGroup: "Temp",
+        payDisplay: "$30–$35/hr ($62.4K–$72.8K)",
+        payMin: 62.4,
+        payMax: 72.8,
+        zone: "Zone A · Manhattan (EST: 20m)",
+        posted: "Active Order #411456",
+        optStatus: "OPT Friendly (10/10)",
+        aasStatus: "AAS OK (Not disclosed)",
+        breakdown: "Core 24/30 | Title 19/20 | Cat 14/15 | Sen 15/15 | Auth 10/10 | Tools 4/5 | Prac 5/5 | Pen 0",
+        dedupeKey: "atrium staffing | sourcing assistant - product development | new york",
+        url: "https://www.atriumstaff.com/job-orders/411456/",
+        sourceLabel: "Atrium Portal (#411456)",
+        linkedContacts: ["ROW-001", "ROW-035", "ROW-036", "ROW-037"],
+        verbatim: "\"At least 1 year of experience in product development, sourcing, production, or manufacturing... Apparel industry experience, particularly wovens or cut-and-sew knits.\"",
+        gapsAndStrategy: "Leans toward vendor/costing/sample tracking rather than flat sketching; PLM/PDM familiarity preferred (trainable). Confirm >=20 hrs/wk and assignment length during intake, and bundle with #413017 (J004) and #412880 (J018) on one Atrium recruiter call.",
+        pitch: "I am an FIT Fashion Design graduate currently working full-time on Seventh Avenue at InMocean managing garment construction across styles, with FIT fabric standards, BOMs, and wovens/cut-and-sew experience directly aligned to Atrium order #411456. I'm authorized to work in the US on post-completion OPT for immediate W-2 placement, which requires no sponsorship, petition, or cost from you or your client."
+      },
+      {
+        id: "J045",
+        score: 90,
+        band: "A",
+        company: "IHL Group",
+        title: "Associate Designer, Women's Activewear (#12316957)",
+        tier: "Tier 1",
+        model: "FT · On-site",
+        typeGroup: "FT",
+        payDisplay: "$65K–$80K/yr",
+        payMin: 65.0,
+        payMax: 80.0,
+        zone: "Zone A · 463 7th Ave 3rd Fl (EST: 15m)",
+        posted: "EST: Nov 17, 2026 (Early Applicant)",
+        optStatus: "Neutral · FY25 H-1B Sponsor",
+        aasStatus: "AAS OK (Not disclosed)",
+        breakdown: "Core 29/30 | Title 20/20 | Cat 15/15 | Sen 10/15 | Auth 8/10 | Tools 3/5 | Prac 5/5 | Pen 0",
+        dedupeKey: "ihl group | associate designer - womens activewear | new york",
+        url: "https://www.builtinnyc.com/job/associate-designer-women-s-activewear/12316957",
+        sourceLabel: "Built In NYC (#12316957)",
+        linkedContacts: ["ROW-059", "ROW-262", "ROW-263"],
+        verbatim: "\"2–3 years of design experience, ideally within activewear, intimates, apparel, sleepwear, or loungewear... Create and manage tech packs and BOMs... Lead fittings independently.\"",
+        gapsAndStrategy: "CONFIDENTIALITY WARNING: IHL Group's FY2025 DOL LCA lists 463 7th Ave 3rd Fl—same building as InMocean! Request a video first screen via hr@ihlgroup.com (ROW-263) or Jill Karp Peskin (ROW-262). Stretches 2–3 yrs exp and cites advanced PLM + grading.",
+        pitch: "My full-time swimwear garment construction work in Midtown paired with my FIT SS27 sportswear portfolio (\"Xenoflora\"), Illustrator CADs, BOMs, and JS Group fitting experience aligns closely with IHL Group's Women's Activewear team. I'm authorized to work in the US on post-completion OPT, which requires no sponsorship, petition, or cost from you."
+      },
+      {
+        id: "J046",
+        score: 89,
+        band: "B",
+        company: "Premier Brands Group Holdings",
+        title: "Design Assistant (Knitwear / Sweaters)",
+        tier: "Tier 1",
+        model: "FT · On-site",
+        typeGroup: "FT",
+        payDisplay: "$26–$30/hr ($54.1K–$62.4K)",
+        payMin: 54.1,
+        payMax: 62.4,
+        zone: "Zone A · NY 10018 (EST: 15m)",
+        posted: "Live Multi-Board",
+        optStatus: "Neutral (8/10)",
+        aasStatus: "AAS OK (BA preferred)",
+        breakdown: "Core 25/30 | Title 20/20 | Cat 12/15 | Sen 15/15 | Auth 8/10 | Tools 5/5 | Prac 4/5 | Pen 0",
+        dedupeKey: "premier brands group holdings | design assistant - knitwear sweaters | new york",
+        url: "https://www.ziprecruiter.com/c/Premier-Brands-Group-Holdings/Job/Design-Assistant/-in-New-York,NY?jid=440bf2fceb0a698c",
+        sourceLabel: "ZipRecruiter",
+        linkedContacts: [],
+        verbatim: "\"Create flat sketches and CAD updates under direction of the design team... Bachelor's degree in Fashion Design or related field preferred... 0-2 years of experience.\"",
+        gapsAndStrategy: "Specifies 'Degree or specialization in knitwear, relevant coursework, or internship experience in sweaters'—apply to Premier's Wholesale Apparel role (J040) first. Showcase cashmere & rib-knit fabric standard pages from FIT while staying transparent on full-fashioned sweater gauge depth.",
+        pitch: "As a May 2026 FIT Fashion Design graduate currently managing multi-style garment construction in Midtown after JS Group draping and spec work, I bring fast Adobe Illustrator flats, proto tracking, and fabric/trim library rigor—including cashmere and rib-knit textile standards. I'm authorized to work in the US on post-completion OPT, which requires no sponsorship, petition, or cost from you."
+      },
+      {
+        id: "J047",
+        score: 85,
+        band: "B",
+        company: "Atrium Staffing",
+        title: "Fashion Product Development Assistant (#413715)",
+        tier: "Tier 1",
+        model: "Temp W-2 · On-site (3–4d/wk)",
+        typeGroup: "Temp",
+        payDisplay: "$25/hr ($52K annualized)",
+        payMin: 52.0,
+        payMax: 52.0,
+        zone: "Zone A · Garment District (EST: 15m)",
+        posted: "Nov 30, 2026",
+        optStatus: "OPT Friendly (10/10)",
+        aasStatus: "AAS OK (HS/Coursework +)",
+        breakdown: "Core 22/30 | Title 19/20 | Cat 11/15 | Sen 14/15 | Auth 10/10 | Tools 5/5 | Prac 4/5 | Pen 0",
+        dedupeKey: "atrium staffing | fashion product development assistant - childrens | new york",
+        url: "https://www.atriumstaff.com/job-orders/413715/",
+        sourceLabel: "Atrium Portal (#413715)",
+        linkedContacts: ["ROW-001", "ROW-035", "ROW-036", "ROW-037"],
+        verbatim: "\"Assist with tracking product development timelines, samples, and related documentation. Maintain and update Excel spreadsheets... High school diploma or equivalent is preferred. Coursework or a degree in Fashion, Merchandising, or a related field is a plus.\"",
+        gapsAndStrategy: "Caveats: $25/hr sits below your $27/hr contract floor, and listing specifies 'approximately 3 – 4 days per week, depending on workload'—confirm a guaranteed >=20 hrs/wk schedule in writing for OPT compliance. Pitch behind #411456 (J044) and #413017 (J004).",
+        pitch: "Working near the Garment District as an FIT-trained Assistant Technical Designer at InMocean, I keep multi-style sample calendars, Excel trackers, and vendor follow-ups organized accurately across tight seasonal deadlines. I'm authorized to work in the US on post-completion OPT for immediate W-2 placement, which requires no sponsorship, petition, or cost from you."
+      },
+      {
+        id: "J048",
+        score: 85,
+        band: "B",
+        company: "Atrium Staffing",
+        title: "Production Assistant (#412884)",
+        tier: "Tier 2",
+        model: "Temp W-2 · On-site",
+        typeGroup: "Temp",
+        payDisplay: "$22–$28/hr ($45.8K–$58.2K)",
+        payMin: 45.8,
+        payMax: 58.2,
+        zone: "Zone A · Manhattan (EST: 20m)",
+        posted: "Nov 18, 2026",
+        optStatus: "OPT Friendly (10/10)",
+        aasStatus: "AAS OK (Not disclosed)",
+        breakdown: "Core 21/30 | Title 17/20 | Cat 13/15 | Sen 15/15 | Auth 10/10 | Tools 5/5 | Prac 4/5 | Pen 0",
+        dedupeKey: "atrium staffing | production assistant | new york",
+        url: "https://www.atriumstaff.com/job-orders/412884/",
+        sourceLabel: "Atrium Portal (#412884)",
+        linkedContacts: ["ROW-001", "ROW-035", "ROW-036", "ROW-037"],
+        verbatim: "\"Track samples, materials, and production timelines. Follow up with vendors... Partner with Product Development, Design, Technical Design, and Merchandising teams.\"",
+        gapsAndStrategy: "Tier 2 production/PO coordination role rather than flat sketching or fitting; aim for $27–$28/hr top of band and ask your Atrium recruiter to submit you simultaneously for #413017 (TD) and #411456 (Sourcing/PD).",
+        pitch: "As an FIT Apparel Design graduate currently coordinating multi-style garment construction on Seventh Avenue at InMocean, I bring sharp Excel tracking, material organization, and cross-functional fluency with Technical Design and Product Development teams. I'm authorized to work in the US on post-completion OPT for immediate W-2 placement, which requires no sponsorship, petition, or cost from you."
+      },
+      {
+        id: "J049",
+        score: 83,
+        band: "C",
+        company: "Golden Touch Group",
+        title: "Associate Technical Designer – Kids Apparel (#4525214)",
+        tier: "Tier 1",
+        model: "FT · Hybrid 4/1",
+        typeGroup: "FT",
+        payDisplay: "$63K–$85K/yr",
+        payMin: 63.0,
+        payMax: 85.0,
+        zone: "Zone A · 500 7th Ave (EST: 10m)",
+        posted: "Dec 4, 2026",
+        optStatus: "Neutral · 1 Historical LCA",
+        aasStatus: "AAS OK (BA preferred)",
+        breakdown: "Core 28/30 | Title 20/20 | Cat 11/15 | Sen 10/15 | Auth 8/10 | Tools 1/5 | Prac 5/5 | Pen 0",
+        dedupeKey: "golden touch group | associate technical designer - kids apparel | new york",
+        url: "https://recruiting.paylocity.com/recruiting/jobs/Details/4525214/Golden-Touch-Group/Associate-Technical-Designer-Kids-Apparel",
+        sourceLabel: "Paylocity ATS (4525214)",
+        linkedContacts: ["ROW-004", "ROW-247"],
+        verbatim: "\"Execute the technical design process during the development stage, creating worksheets and technical packages... Measure original garments and reference samples... Bachelor's Degree... preferred.\"",
+        gapsAndStrategy: "DOUBLE STRETCH WARNING: Seeks 2–5+ yrs exp and mentions 'Work in 3D adjusting patterns' in duties (softened to 'Browzwear 3D is a strong plus' in qualifications). Apply to Golden Touch's Assistant TD Cut & Sew (J027, Paylocity 4629058) first before submitting to #4525214.",
+        pitch: "Working one block away at 463 Seventh Avenue as an Assistant Technical Designer at InMocean, I handle garment construction and multi-style technical deliverables at private-label wholesale speed—paired with FIT tech packs, BOMs, and measurement specs. While I am transparent that I do not yet have Browzwear 3D experience, I bring immediate 2D spec/fitting execution and am authorized to work in the US on post-completion OPT with no sponsorship, petition, or cost required."
+      }
+    ];
+
+    const LEADS_DATA = [
+      { num: 1, group: "FT_HYBRID", company: "Victoria's Secret & Co.", role: "Assistant Designer, VSX (Sport)", pay: "$66.7K–$85.8K/yr · FT · Hybrid", zone: "New York, NY (Zone A)", notes: "BA or equiv, entry level; confirm live req & work-auth on VS careers ATS", url: "https://www.indeed.com/q-victoria-design-jobs.html", label: "Indeed" },
+      { num: 2, group: "FT_HYBRID", company: "Delta Galil Industries", role: "Assistant Designer", pay: "$28–$32/hr ($58.2K–$66.6K) · FT · Hybrid", zone: "Secaucus, NJ (Zone B, 35–40m)", notes: "Posted ~2 wks ago; 1+ yr entry level; core swim/intimates/active supplier", url: "https://www.indeed.com/q-assistant-designer-l-jersey-city,-nj-jobs.html", label: "Indeed" },
+      { num: 3, group: "FT_HYBRID", company: "PrideNow (Agency)", role: "Fashion Assistant Designer – Swimwear", pay: "$37.93–$40.69/hr · W-2 Contract · On-site", zone: "Manhattan, NY (Zone A)", notes: "Direct swimwear bullseye; verify contract length & experience cap", url: "https://www.ziprecruiter.com/Jobs/Swimwear-Designer/-in-New-York-City,NY", label: "ZipRecruiter" },
+      { num: 4, group: "FT_HYBRID", company: "With Jéan", role: "Associate Technical Designer: Fit", pay: "$55K–$75K/yr · FT", zone: "New York, NY (Zone A)", notes: "Posted 4d ago; historical FY20 H-1B; verify yrs exp & education on Vaia", url: "https://talents.vaia.com/companies/with-jean/associate-technical-designer-fit-cad-enthusiast-121613094/", label: "Vaia" },
+      { num: 5, group: "FT_HYBRID", company: "One Step Up", role: "Technical Design Specialist: Garment Tech", pay: "$60K–$80K/yr · FT", zone: "New York, NY (Zone A)", notes: "Posted 4d ago; verified NYC PERM sponsor (2024); also Prod Coord ($21.50–$28.75/hr)", url: "https://us.trabajo.org/job-5381-5a318a54ff7f75e21181013ce2e145fa", label: "Trabajo" },
+      { num: 6, group: "FT_HYBRID", company: "Premier Brands Group", role: "Design Assistant, Women's Denim & Woven Bottoms", pay: "$60K/yr · FT", zone: "New York, NY (Zone A)", notes: "Posted Dec 3, 2026 (exp Jan 2, 2027); exact F27 denim portfolio match", url: "https://bridespree.com/vacancy/job/design-assistant-women-s-denim-and-woven-bottoms-at-premier-brands-group-holdings-new-york-ny-andvZ3ZZb3dnTEFyMlUzYVNHLzNpYUdrOUE9PQ==", label: "Bridespree" },
+      { num: 7, group: "FT_HYBRID", company: "Macy's", role: "Assistant Designer – ON 34th RTW Wovens", pay: "$56.3K–$93.7K/yr · FT", zone: "New York, NY 10001 (Zone A)", notes: "Pairs with J019, Charter Club Home ($56.3K–$93.7K), & new contact ROW-253", url: "https://www.indeed.com/q-assistant-designer-l-port-washington,-ny-jobs.html", label: "Indeed" },
+      { num: 8, group: "FT_HYBRID", company: "J.Crew Group", role: "Assistant Designer, Women's Denim", pay: "FT · Hybrid", zone: "New York, NY (Zone A)", notes: "0–2 yrs denim; active Asst Designer H-1B sponsor; also Assoc TD Woven Bottoms", url: "https://us.fashionjobs.com/job/jcrew/Associate-technical-designer-women-s-woven-bottoms,12376802.html", label: "FashionJobs" },
+      { num: 9, group: "FT_HYBRID", company: "Lucky Brand", role: "Assistant Technical Designer", pay: "$57.2K–$150.8K/yr · FT", zone: "New York, NY 10001 (Zone A)", notes: "FlexPLM tech packs near Penn Station; verify full JD alongside J039", url: "https://www.indeed.com/q-junior-product-design-l-new-york,-ny-jobs.html?start=10", label: "Indeed" },
+      { num: 10, group: "FT_HYBRID", company: "RSVLTS, LLC (Stretch)", role: "Product Developer Assistant – Fashion", pay: "$27–$30/hr ($56.2K–$62.4K) · FT", zone: "Hoboken, NJ (Zone B, 30m)", notes: "AAS explicitly listed; quarantined here only because JD states '3+ years''", url: "https://www.simplyhired.com/job/-EXVmPcD5sp7I6UNsaivuW-fvgMoIG5TPhkEkecuUbU1fvzEOeCoTQ", label: "SimplyHired" },
+      { num: 11, group: "FT_HYBRID", company: "STORIE", role: "Junior Designer & Studio Coordinator", pay: "$25–$35/hr · Hybrid", zone: "Jersey City, NJ 07307 (Zone B, 30m)", notes: "Confirm apparel vs. interior/brand design scope and full JD on Indeed", url: "https://www.indeed.com/q-assistant-designer-l-hoboken,-nj-jobs.html", label: "Indeed" },
+      { num: 12, group: "FT_HYBRID", company: "KITH", role: "Temp, Assistant Accessories Designer", pay: "$26–$36/hr · Temp · On-site", zone: "Brooklyn, NY 11217 (Zone A, 25m)", notes: "1–3 yrs; BA listed (-10 check); Kith Retail LLC has 100% FY24 H-1B approval", url: "https://www.indeed.com/q-assistant-designer-l-jersey-city,-nj-jobs.html", label: "Indeed" },
+      { num: 13, group: "FT_HYBRID", company: "Steve Madden", role: "Assistant Handbag Designer (NYC)", pay: "$26–$31.83/hr · FT · On-site", zone: "NY 10001 (Zone A)", notes: "Adjacent accessories (also Dolce Vita Footwear Design Asst $26–$28.85/hr)", url: "https://www.indeed.com/q-handbag-designer-l-new-york,-ny-jobs.html", label: "Indeed" },
+      { num: 14, group: "FT_HYBRID", company: "LF Sourcing (Li & Fung)", role: "Freelance Denim Technical Designer", pay: "$69K–$76K/yr · FT Freelance", zone: "New York, NY (Zone A)", notes: "Posted 2d ago; verify yrs exp cap; pairs with new contact ROW-267", url: "https://us.trabajo.org/job-5381-5a318a54ff7f75e21181013ce2e145fa", label: "Trabajo" },
+      { num: 15, group: "FT_HYBRID", company: "Alex Apparel Group", role: "Fabric Assistant", pay: "$22–$25/hr · FT · Hybrid", zone: "New York, NY 10018 (Zone A)", notes: "Direct occasion/eveningwear match (ROW-086); confirm full JD & duties", url: "https://www.indeed.com/q-handbag-designer-l-new-york,-ny-jobs.html", label: "Indeed" },
+      { num: 16, group: "FT_HYBRID", company: "Sweet Apparel Inc.", role: "Assistant Technical Designer (+ Assoc TD Athleisure)", pay: "EST: ~$60K/yr · FT", zone: "New York, NY (Zone A)", notes: "Posted 5d ago on JobToday; verify full requirements and pay range", url: "https://jobtoday.com/us/jobs-creative-assistant/nj_jersey-city", label: "JobToday" },
+      { num: 17, group: "FIT_PT", company: "H.I.S International", role: "Non-Credit Technical Design Intern (Full-Time)", pay: "Full-time; pay not disclosed", zone: "Manhattan, NY (Zone A)", notes: "Expires Dec 31, 2026. Works directly with Director of TD (ROW-229). Confirm paid rate inside FIT Symplicity.", url: "https://careerandinternship.fitnyc.edu/jobs/page/17//", label: "FIT Portal" },
+      { num: 18, group: "FIT_PT", company: "Loopini", role: "Freelance Apparel Designer: pizza everyday SS27 (8 pcs)", pay: "Freelance; pay not disclosed", zone: "New York, NY (Zone A)", notes: "Expires Jan 3, 2027. Design 8 pcs + production-ready tech packs. Confirm >=20 hrs/wk or stack.", url: "https://careerandinternship.fitnyc.edu/jobs/page/17//", label: "FIT Portal" },
+      { num: 19, group: "FIT_PT", company: "Thibaut", role: "Design Assistant (Print & Woven Studios)", pay: "Part-time; pay not disclosed", zone: "Union, NJ (Zone B, 55m)", notes: "Expires Dec 20, 2026. Confirm >=20 hrs/wk and paid rate inside FIT Symplicity.", url: "https://careerandinternship.fitnyc.edu/jobs/thibaut-design-assistant/", label: "FIT Portal" },
+      { num: 20, group: "FIT_PT", company: "Pepper", role: "Part-Time Design Assistant (Intimates, Swim, Active)", pay: "$40–$60/hr · Part-time · Hybrid", zone: "New York, NY (Zone A)", notes: "OPT WARNING: States 'up to 20 hours per week' & Workable unavailable. Viable only if >=20h/wk guaranteed or stacked.", url: "https://www.indeed.com/q-swimwear-l-new-york,-ny-jobs.html", label: "Indeed" }
+    ];
+
+    const CONTACTS_DATA = [
+      { row: "ROW-253", score: 95, band: "A", company: "Macy's", name: "Taslima Akhter", title: "Sr. Product Development, RTW On 34th Sweaters & Denim", type: "Hiring manager", loc: "NYC (15m)", channel: "LinkedIn", url: "https://www.linkedin.com/in/taslima-akhter-9445276b", hook: "Directly owns ON 34th & Denim PD; Macy's has 95 NYC H-1Bs & active ON 34th AD role", jobs: ["J019"] },
+      { row: "ROW-254", score: 90, band: "A", company: "Macy's", name: "Eli Tod", title: "Product Development Assistant", type: "Hiring manager / Peer", loc: "NYC (15m)", channel: "LinkedIn", url: "https://www.linkedin.com/in/eli-tod-272748248", hook: "Peer-level PD insider for warm team insight & referral on Macy's Private Brands", jobs: ["J019"] },
+      { row: "ROW-255", score: 91, band: "A", company: "Macy's", name: "Zoe Damacela", title: "Design Director, Total Private Brands Kids", type: "Hiring manager", loc: "NYC (15m)", channel: "LinkedIn", url: "https://www.linkedin.com/in/zoedamacela", hook: "Private Brands Design Director at active NYC H-1B sponsor (95 LCAs)", jobs: ["J019"] },
+      { row: "ROW-256", score: 87, band: "B", company: "Macy's", name: "Roz McMahon", title: "Design Director, Private Brands Footwear", type: "Hiring manager", loc: "NYC (15m)", channel: "LinkedIn", url: "https://www.linkedin.com/in/roz-mcmahon-a7b0a515", hook: "Joined Macy's Private Brands in 2025; Tier 2 footwear/accessories expansion", jobs: ["J019"] },
+      { row: "ROW-257", score: 94, band: "A", company: "LOFT (KnitWell Group)", name: "Tina Kim", title: "Design Director of Sportswear", type: "Hiring manager", loc: "NYC (15m)", channel: "LinkedIn", url: "https://www.linkedin.com/in/tina-kim-7850511a", hook: "Ex-J.Crew Group Sportswear Design Director (distinct from Bansuk Studios ROW-110)", jobs: ["J020", "J032"] },
+      { row: "ROW-258", score: 93, band: "A", company: "LOFT / Ann Taylor (KnitWell)", name: "Priyanka Reddy", title: "Design Lead, Footwear, Handbags, Jewelry & Accessories", type: "Hiring manager", loc: "NYC (15m)", channel: "LinkedIn", url: "https://www.linkedin.com/in/priyanka-reddy-88248540", hook: "Exact category lead for Ann Taylor's live J032 Assistant Designer Accessories role", jobs: ["J032"] },
+      { row: "ROW-259", score: 91, band: "A", company: "Talbots (KnitWell Group)", name: "Zeiri Lantigua", title: "Product Development & Creative Operations (8+ yrs)", type: "Hiring manager", loc: "NYC (15m)", channel: "LinkedIn", url: "https://www.linkedin.com/in/zeiri-lantigua-012b2048", hook: "Direct NYC Talbots PD contact backing your J020 Talbots application", jobs: ["J020"] },
+      { row: "ROW-260", score: 95, band: "A", company: "Catalyst Brands (Lucky / Nautica)", name: "Jackie Choi", title: "Director of Sourcing & Product Development", type: "Hiring manager", loc: "NYC (15m)", channel: "LinkedIn", url: "https://www.linkedin.com/in/jackie-choi-3b7b9228", hook: "Director over Catalyst Brands portfolio covering Lucky Brand (J039) & Nautica (J025)", jobs: ["J025", "J039"] },
+      { row: "ROW-261", score: 93, band: "A", company: "Catalyst Brands (Lucky Brand)", name: "Nikita Kapadia", title: "Assoc. Product Manager, Operations (Lucky Brand)", type: "Hiring manager", loc: "NYC (15m)", channel: "LinkedIn", url: "https://www.linkedin.com/in/nikitakapadia", hook: "8+ yrs PD Specialist directly on Lucky Brand NYC (J039 + Lucky Brand Asst TD)", jobs: ["J039"] },
+      { row: "ROW-262", score: 94, band: "A", company: "IHL Group", name: "Jill Karp Peskin", title: "Design Director", type: "Hiring manager", loc: "NYC (15m)", channel: "LinkedIn", url: "https://www.linkedin.com/in/jill-karp-peskin-01146a9", hook: "Named NYC Design Director backing J045 Activewear Assoc Designer (463 7th Ave discretion!)", jobs: ["J045"] },
+      { row: "ROW-263", score: 91, band: "A", company: "IHL Group", name: "HR / Recruiting Desk (DOL LCA POC)", title: "hr@ihlgroup.com (also Jason.h@ihlgroup.com)", type: "Company inbox", loc: "463 7th Ave 3rd Fl", channel: "Email", url: "mailto:hr@ihlgroup.com", hook: "Public DOL LCA emails; FY25 Certified NYC H-1B sponsor (same building as InMocean!)", jobs: ["J045"] },
+      { row: "ROW-264", score: 92, band: "A", company: "Bombas", name: "Katie Peaslee", title: "Senior Design Director", type: "Hiring manager", loc: "NYC (20m)", channel: "LinkedIn", url: "https://www.linkedin.com/in/katie-peaslee-a540147", hook: "Promoted from skipped list (title verified); links to J033 & Bombas PD Asst (temp)", jobs: ["J033"] },
+      { row: "ROW-265", score: 90, band: "A", company: "Bombas", name: "Ahyoung Kwak", title: "Sr. Manager, Footwear Product Development", type: "Hiring manager", loc: "NYC (20m)", channel: "LinkedIn", url: "https://www.linkedin.com/in/ahyoung-kwak-6b19a223", hook: "NYC PD & Production leader at FY25 NY H-1B sponsor Bombas (J033)", jobs: ["J033"] },
+      { row: "ROW-266", score: 94, band: "A", company: "Christian Siriano", name: "Dani Thompson", title: "Design Director & Head of Production", type: "Hiring manager", loc: "NYC (15m)", channel: "LinkedIn", url: "https://www.linkedin.com/in/dani-thompson-91a105a4", hook: "Seed-list luxury evening house (0 prior contacts); exact match to Harmonic Threads draping", jobs: [] },
+      { row: "ROW-267", score: 93, band: "A", company: "Li & Fung Ltd (LF Sourcing)", name: "Brooke Rybicki", title: "Senior Product Development Manager", type: "Hiring manager", loc: "NYC (15m)", channel: "LinkedIn", url: "https://www.linkedin.com/in/brooke-rybicki-32920612", hook: "Major private-label supplier (0 prior contacts); active Freelance Denim TD + NYC H-1B", jobs: [] },
+      { row: "ROW-268", score: 92, band: "A", company: "La Ligne", name: "Josh Bower", title: "Product Development & Production Manager", type: "Hiring manager", loc: "NYC (15m)", channel: "LinkedIn", url: "https://www.linkedin.com/in/josh-bower-2750a69", hook: "NYC contemporary womenswear PD & Production Manager (ex-Club Monaco)", jobs: [] },
+      { row: "ROW-269", score: 92, band: "A", company: "Chord (ex-Rag & Bone)", name: "Andjelija Ranick", title: "Product Development & Production Manager", type: "FIT-affiliated", loc: "NYC (20m)", channel: "LinkedIn", url: "https://www.linkedin.com/in/andjelija-ranick-55210366", hook: "Listed under FIT & Rag & Bone on The Org; NYC PD/Production Manager", jobs: [] },
+      { row: "ROW-270", score: 86, band: "B", company: "Safilo", name: "Katrina Michaels Pouris", title: "Global Brand Manager (FIT BAS PD)", type: "FIT alumni", loc: "NYC (20m)", channel: "LinkedIn", url: "https://www.linkedin.com/in/katrina-michaels-pouris-5893285", hook: "Verified FIT Product Development alum based in NYC with Ralph Lauren network ties", jobs: [] },
+      { row: "ROW-271", score: 95, band: "A", company: "One Step Up", name: "Valeria Gutierrez", title: "Technical Design Manager (ex-Assoc TD, One Step Up 2024–26)", type: "Hiring manager", loc: "NYC (15m)", channel: "LinkedIn", url: "https://www.linkedin.com/in/valeria-gutierrez-71a438176", hook: "Recent One Step Up Assoc TD / NYC TD Manager (open $60K–$80K TD role + 2024 PERM)", jobs: [] },
+      { row: "ROW-272", score: 91, band: "A", company: "One Step Up", name: "Erika Doherty", title: "President, ScrubMedics & Off-Price Division", type: "Hiring manager", loc: "NYC (15m)", channel: "LinkedIn", url: "https://www.linkedin.com/in/erika-doherty-3395232b", hook: "Technical Design, CAD & raw-materials background leading division at NYC PERM sponsor", jobs: [] },
+      { row: "ROW-273", score: 92, band: "A", company: "FULLBEAUTY Brands, Inc.", name: "Barbara T. Konstantinidis", title: "Director of Global Sourcing & PD", type: "Hiring manager", loc: "NYC (25m)", channel: "LinkedIn", url: "https://www.linkedin.com/in/barbara-t-konstantinidis-b4367b6", hook: "Ex-Club Monaco sourcing/PD Director at FY26 H-1B-indexed brand (pairs with ROW-183)", jobs: [] },
+      { row: "ROW-274", score: 91, band: "A", company: "The Levy Group", name: "Indu Sharma", title: "Product Development", type: "Hiring manager", loc: "NYC (15m)", channel: "LinkedIn", url: "https://www.linkedin.com/in/indu-sharma-2947269", hook: "Seed-list supplier (0 prior contacts); ex-G-III & Delta Galil PD experience", jobs: [] },
+      { row: "ROW-275", score: 90, band: "A", company: "Centric Brands", name: "Evelyn Moy", title: "Product Development & Fashion Merchandising", type: "Hiring manager", loc: "NYC (10m)", channel: "LinkedIn", url: "https://www.linkedin.com/in/evelyn-moy-46502b6", hook: "Ex-Li & Fung NYC PD insider at Centric Brands (active Hybrid Asst TD lead)", jobs: [] },
+      { row: "ROW-276", score: 85, band: "B", company: "Boll & Branch LLC", name: "Human Resources Team", title: "hr@bollandbranch.com", type: "Company inbox", loc: "NY Metro", channel: "Email", url: "mailto:hr@bollandbranch.com", hook: "Seed-list luxury home textiles brand (0 prior contacts) with official careers-page HR email", jobs: [] },
+      { row: "ROW-277", score: 90, band: "A", company: "Petite Plume", name: "Careers Team", title: "careers@petite-plume.com", type: "Company inbox", loc: "NYC (15m)", channel: "Email", url: "mailto:careers@petite-plume.com", hook: "High-growth NYC luxury sleepwear/apparel brand; direct public careers inbox", jobs: [] },
+      { row: "ROW-278", score: 90, band: "A", company: "KITH", name: "Nadia Dobel", title: "Product Development (profile unverified on The Org)", type: "Hiring manager", loc: "Brooklyn / NYC (25m)", channel: "LinkedIn", url: "https://theorg.com/org/kith/org-chart/nadia-dobel", hook: "PD insider at KITH (open $26–$36/hr Brooklyn Accessories Temp + 100% FY24 H-1B)", jobs: [] },
+      { row: "ROW-279", score: 88, band: "B", company: "Reformation (NYC)", name: "Emma Cyphert", title: "Product Development Associate", type: "Hiring manager / Peer", loc: "NYC (20m)", channel: "LinkedIn", url: "https://www.linkedin.com/in/emma-cyphert-14794a163", hook: "Confirms Reformation maintains NYC PD roles despite Vernon CA TD HQ", jobs: [] },
+      { row: "ROW-280", score: 87, band: "B", company: "SizeStream", name: "Cassandra Polzin", title: "Sr. Technical Design & PD Manager", type: "Hiring manager", loc: "NYC (15m)", channel: "LinkedIn", url: "https://www.linkedin.com/in/cassandrapolzin", hook: "Ex-Helmut Lang & Club Monaco TD leader at apparel fit-tech startup (Tier 3 fit-data bridge)", jobs: [] },
+      { row: "ROW-281", score: 86, band: "B", company: "F&A Home and Apparel", name: "Nathaniel Lloyd", title: "Director of Business Dev & Product Dev", type: "Hiring manager", loc: "NYC (15m)", channel: "LinkedIn", url: "https://www.linkedin.com/in/nathaniel-lloyd-6275574a", hook: "Ex-Macy's NYC Product Development & global sourcing Director", jobs: [] },
+      { row: "ROW-282", score: 85, band: "B", company: "Holderness & Bourne", name: "Alex Van Baalen", title: "Head of Merchandising & Product Dev", type: "Hiring manager", loc: "NYC (15m)", channel: "LinkedIn", url: "https://www.linkedin.com/in/alex-van-baalen-15517a10", hook: "15+ yrs apparel PD leader at NYC performance sportswear brand", jobs: [] },
+      { row: "ROW-283", score: 93, band: "A", company: "NYC Alliance (Lucky Brand / Express)", name: "Jingyi Wang", title: "Technical Designer (Lucky Brand & Express)", type: "Hiring manager / Peer", loc: "NYC (15m)", channel: "LinkedIn", url: "https://www.linkedin.com/in/jingyi-wang-618a7482", hook: "Former Asst TD now TD directly covering Lucky Brand (J039) & Express (J008)", jobs: ["J008", "J039"] },
+      { row: "ROW-284", score: 88, band: "B", company: "KnitWell Group", name: "Andrea Zeluck", title: "Digital Product Development", type: "Hiring manager", loc: "NYC (15m)", channel: "LinkedIn", url: "https://www.linkedin.com/in/andrea-zeluck", hook: "NYC KnitWell Digital PD insider backing J020 (Talbots) & J032 (Ann Taylor)", jobs: ["J020", "J032"] },
+      { row: "ROW-285", score: 84, band: "C", company: "Nordstrom (NYC)", name: "Jeane Alexandre", title: "Retail Recruiter", type: "Recruiter", loc: "NYC (15m)", channel: "LinkedIn", url: "https://www.linkedin.com/in/jeane-alexandre-a9616341", hook: "Seed-list retailer (0 prior contacts); route to NYC product/merchandising desks", jobs: [] },
+      { row: "ROW-286", score: 84, band: "C", company: "Ana Luisa", name: "Kate LaRocque", title: "Product Development", type: "Hiring manager", loc: "NYC (20m)", channel: "LinkedIn", url: "https://www.linkedin.com/in/kate-larocque-3377a663", hook: "Ex-Li & Fung NYC Product Development lead at DTC accessories brand (Tier 2 transfer)", jobs: [] },
+      { row: "ROW-287", score: 86, band: "B", company: "Fashion Institute of Technology", name: "Suzanne Cora", title: "FIT Instructor & VP of Product Development", type: "FIT faculty", loc: "FIT NYC (10m)", channel: "LinkedIn", url: "https://www.linkedin.com/in/suzanne-cora-b8a9972a", hook: "Active home-fashion VP of PD teaching at FIT; complements ROW-157 faculty network", jobs: [] }
+    ];
+
+    const CUSTOM_SCRIPTS = [
+      {
+        label: "1. Jackie Choi — Catalyst Brands (ROW-260, Lucky Brand J039 & Nautica J025)",
+        subject: "Lucky Brand Women's Assistant Designer — FIT Denim Portfolio",
+        cold: "Hi Jackie, Seeing you direct Sourcing and Product Development at Catalyst Brands in NYC, I wanted to share my portfolio after applying for Assistant Designer, Lucky Brand Women's. My FIT F27 denim collection (\"Petals of the Past\") features full technical flats, yoke/pocket callouts, specs, and BOM, paired with InMocean garment construction across styles and JS Group draping/spec sheets (resume/portfolio PDF attached). I'm authorized to work in the US on post-completion OPT, which requires no sponsorship, petition, or cost from you. Free 15 min? Egshiglen (Elle) Otgonbayar | egshiglenotgonbayarr@gmail.com | [LinkedIn]",
+        followup: "Hi Jackie, Following up on my Lucky Brand Women's Assistant Designer application—my F27 denim tech pack and resume PDF are attached. Who is the best recruiter to connect with? Best, Elle"
+      },
+      {
+        label: "2. Taslima Akhter — Macy's (ROW-253, ON 34th & J019)",
+        subject: "ON 34th & Private Brands PD — FIT Denim/Wovens Portfolio",
+        cold: "Hi Taslima, Seeing you lead Senior Product Development for Macy's ON 34th Sweaters and Denim in NYC alongside Macy's open Assistant Designer roles, I'd love brief advice on your team. My FIT portfolio pairs a full F27 denim tech pack and fabric standards with InMocean garment construction across styles and JS Group draping/spec sheets (resume/portfolio PDF attached). I'm authorized to work in the US on post-completion OPT, which requires no sponsorship, petition, or cost from you. Could we chat 15 min? Egshiglen (Elle) Otgonbayar | egshiglenotgonbayarr@gmail.com | [LinkedIn]",
+        followup: "Hi Taslima, Circling back on Macy's Private Brands Assistant Designer roles—I'd appreciate 15 minutes of advice on what your ON 34th PD team prioritizes in portfolios. Best, Elle"
+      },
+      {
+        label: "3. Valeria Gutierrez — One Step Up (ROW-271, $60K–$80K TD Specialist)",
+        subject: "Technical Design Specialist — FIT Portfolio & Midtown TD",
+        cold: "Hi Valeria, Seeing your technical design experience at One Step Up alongside your NYC Technical Design Specialist opening, I wanted to reach out directly. At InMocean I handle swimwear garment construction across styles, after JS Group draping and spec sheets; my FIT portfolio adds full tech packs, Illustrator flats, and BOMs (resume/portfolio PDF attached). I'm authorized to work in the US on post-completion OPT, which requires no sponsorship, petition, or cost from you. Free 15 min? Egshiglen (Elle) Otgonbayar | egshiglenotgonbayarr@gmail.com | [LinkedIn]",
+        followup: "Hi Valeria, Following up on One Step Up's NYC Technical Design Specialist search (tech-pack PDF and resume attached). Open to a quick 15-minute intro? Best, Elle"
+      },
+      {
+        label: "4. Dani Thompson — Christian Siriano (ROW-266)",
+        subject: "Eveningwear & Atelier Technical Support — FIT Grad",
+        cold: "Hi Dani, Admiring your work as Design Director and Head of Production at Christian Siriano in NYC, I'd love to ask about assistant technical design or atelier production roles. At JS Group I assisted with draping and spec sheets, at InMocean I handle garment construction across styles, and my FIT capstone (\"Harmonic Threads\") focused on sheer volume, silk/organza standards, and BOMs (resume/portfolio PDF attached). I'm authorized to work in the US on post-completion OPT, which requires no sponsorship, petition, or cost from you. Free 15 min? Egshiglen (Elle) Otgonbayar | egshiglenotgonbayarr@gmail.com | [LinkedIn]",
+        followup: "Hi Dani, Checking back briefly on any upcoming assistant TD or production openings in your NYC studio (resume/portfolio PDF attached). Best, Elle"
+      },
+      {
+        label: "5. Brooke Rybicki — Li & Fung / LF Sourcing (ROW-267)",
+        subject: "NYC Denim & Apparel PD / Technical Design — FIT Grad",
+        cold: "Hi Brooke, Seeing you serve as Senior Product Development Manager at Li & Fung in NYC alongside LF Sourcing's active denim technical design hiring, I wanted to share my portfolio. My FIT F27 denim package (\"Petals of the Past\") includes complete flats, specs, and BOM, backed by InMocean garment construction across styles and JS Group draping/spec sheets (resume/portfolio PDF attached). I'm authorized to work in the US on post-completion OPT, which requires no sponsorship, petition, or cost from you. Could we connect 15 min? Egshiglen (Elle) Otgonbayar | egshiglenotgonbayarr@gmail.com | [LinkedIn]",
+        followup: "Hi Brooke, Following up on NYC assistant PD or denim technical design opportunities at Li & Fung / LF Sourcing (F27 denim PDF attached). Best, Elle"
+      },
+      {
+        label: "6. Priyanka Reddy — LOFT / Ann Taylor (ROW-258, for J032)",
+        subject: "Ann Taylor Assistant Designer, Accessories — FIT Portfolio",
+        cold: "Hi Priyanka, Seeing you lead Footwear, Handbags, and Accessories Design across LOFT and Ann Taylor in NYC, I wanted to share my portfolio after applying for Assistant Designer, Accessories. I bring JS Group draping and spec sheets, InMocean garment construction across styles, and FIT Illustrator flats, color boards, and BOMs (resume/portfolio PDF attached). I'm authorized to work in the US on post-completion OPT, which requires no sponsorship, petition, or cost from you. Free 15 min? Egshiglen (Elle) Otgonbayar | egshiglenotgonbayarr@gmail.com | [LinkedIn]",
+        followup: "Hi Priyanka, Checking back on my Ann Taylor Accessories Assistant Designer application—resume and portfolio PDF attached. Would love brief advice on what your team looks for. Best, Elle"
+      },
+      {
+        label: "7. Jingyi Wang — NYC Alliance (ROW-283, Lucky Brand J039 & Express J008)",
+        subject: "Peer Advice — Lucky Brand & Express Technical Design",
+        cold: "Hi Jingyi, Seeing your path from Assistant Technical Designer to Technical Designer covering Lucky Brand and Express in NYC, I'd love brief peer advice as I apply to both teams. I currently handle swimwear garment construction across styles at InMocean after JS Group draping/spec sheets, with FIT denim and womenswear tech packs/BOMs (resume/portfolio PDF attached). I'm authorized to work in the US on post-completion OPT, which requires no sponsorship, petition, or cost from you. Could I ask for 15 min? Egshiglen (Elle) Otgonbayar | egshiglenotgonbayarr@gmail.com | [LinkedIn]",
+        followup: "Hi Jingyi, Following up briefly—I'd really value 15 minutes of peer insight on Lucky Brand and Express's NYC technical design workflows. Best, Elle"
+      },
+      {
+        label: "8. Andjelija Ranick — FIT Connection (ROW-269)",
+        subject: "FIT Community ('26) — Brief NYC Product Dev Advice",
+        cold: "Hi Andjelija, Reaching out through our shared FIT community as a May '26 Fashion Design graduate—I admire your career from Rag & Bone to Product Development & Production Manager in NYC. I currently work in swimwear garment construction across styles at InMocean after JS Group draping/spec sheets, and built FIT denim/sportswear tech packs and BOMs (resume/portfolio PDF attached). I'm authorized to work in the US on post-completion OPT, which requires no sponsorship, petition, or cost from you. Might you spare 15 minutes for advice? Egshiglen (Elle) Otgonbayar | egshiglenotgonbayarr@gmail.com | [LinkedIn]",
+        followup: "Hi Andjelija, Checking back through our FIT connection—grateful for 15 minutes of career advice on NYC product development and production paths. Best, Elle"
+      },
+      {
+        label: "9. Petite Plume Careers (ROW-277, Public Email careers@petite-plume.com)",
+        subject: "Assistant Technical Designer / PD Inquiry — FIT Grad (NYC)",
+        cold: "Hi Petite Plume Team, Admiring Petite Plume's refined NYC sleepwear collections, I'm reaching out to share my portfolio for assistant technical design or product development roles. I handle swimwear garment construction across styles at InMocean, assisted with draping and spec sheets at JS Group, and built FIT fabric standards (silk, cotton gauze, linen), Illustrator flats, tech packs, and BOMs (resume/portfolio PDF attached). I'm authorized to work in the US on post-completion OPT, which requires no sponsorship, petition, or cost from you. Who oversees PD/TD hiring? Egshiglen (Elle) Otgonbayar | egshiglenotgonbayarr@gmail.com | [LinkedIn]",
+        followup: "Hi Petite Plume Team, Following up on assistant TD or product development roles in your NYC studio (resume and FIT tech-pack PDF attached). Best, Elle"
+      },
+      {
+        label: "10. IHL Group HR (ROW-263, hr@ihlgroup.com — Request Video Screen!)",
+        subject: "Associate Designer, Women's Activewear — Portfolio & Video Intro",
+        cold: "Hi IHL Group Recruiting Team, I applied via Built In NYC for Associate Designer, Women's Activewear and wanted to share my portfolio directly. I currently work full-time in swimwear garment construction across styles in Midtown after JS Group draping and spec sheets, and built an SS27 sportswear collection (\"Xenoflora\"), Illustrator flats, tech packs, and BOMs at FIT (resume/portfolio PDF attached). I'm authorized to work in the US on post-completion OPT, which requires no sponsorship, petition, or cost from you. Open to a brief video screen? Egshiglen (Elle) Otgonbayar | egshiglenotgonbayarr@gmail.com | [LinkedIn]",
+        followup: "Hi IHL Group Team, Checking back on my Associate Designer, Women's Activewear application—resume and \"Xenoflora\" sportswear PDF attached. Happy to start with a quick video call. Best, Elle"
+      }
+    ];
+
+    const UNIVERSAL_TEMPLATES = [
+      {
+        title: "1. Recruiter / Agency Email",
+        meta: "Full-time or W-2 contract pitch",
+        text: "Subject: NYC Assistant Technical Designer (Swimwear / Womenswear) — FIT Grad, Immediate Start\n\nHi [Recruiter Name],\n\nI'm an FIT Fashion Design graduate (AAS '26) currently working full-time in the Garment District as an Assistant Technical Designer at InMocean (swimwear garment construction, managing multiple styles), following a womenswear design internship at JS Group (draping, spec sheets). My portfolio demonstrates complete tech packs, Adobe Illustrator flats, POM spec sheets, BOMs, and fabric/color standards across denim, sportswear, and womenswear, and I'm targeting full-time or W-2 contract roles including [Role Title] at [Company].\n\nI'm authorized to work in the US on post-completion OPT, which requires no sponsorship, petition, or cost from you. Resume and PDF portfolio attached—do you have 10 minutes to connect this week?\n\nBest,\nElle Otgonbayar | egshiglenotgonbayarr@gmail.com | [Portfolio URL] | [LinkedIn URL]"
+      },
+      {
+        title: "2. LinkedIn Note to Hiring Manager",
+        meta: "294 characters — fits 300-char limit",
+        text: "Hi [Name]—I applied for [Role] at [Company]. I'm an FIT grad & Assistant Technical Designer at InMocean (ex-JS Group) with denim/womenswear tech packs, Illustrator CADs, and BOMs. I'm authorized to work in the US on post-completion OPT, which requires no sponsorship, petition, or cost from you."
+      },
+      {
+        title: "3. FIT Alumni Ask",
+        meta: "Warm FIT network outreach",
+        text: "Hi [Alum Name],\n\nFellow FIT Fashion Design alum here (AAS '26). I saw you're on the [Design / Product Development / Technical Design] team at [Company] and just applied for the open [Role Title] role. I'm currently working full-time in garment construction across styles at InMocean after interning at JS Group, and I'm authorized to work in the US on post-completion OPT, which requires no sponsorship, petition, or cost from you.\n\nIf you have five minutes for a quick message on what your team prioritizes in portfolios or technical reviews, I'd really appreciate your advice.\n\nBest,\nElle Otgonbayar | [Portfolio URL]"
+      }
+    ];
+
+    const PLAYBOOK_DAYS = [
+      {
+        day: "Mon, Dec 7 — Band A Sprint",
+        tasks: [
+          { id: "d1_1", text: "Apply to J039 (Lucky Brand Women's Assistant Designer, $57.2K–$68.3K) with F27 denim & Xenoflora PDF" },
+          { id: "d1_2", text: "Apply to J040 (Premier Brands Wholesale Design Assistant, AppOne R_ID=7102038) with 3-page CAD/tech-pack PDF" },
+          { id: "d1_3", text: "Confirm active req & apply to J041 (G-III Assistant Designer PLM / Donna Karan & BCBG, $60K–$65K)" },
+          { id: "d1_4", text: "Apply to J042 (Rare Editions Technical Design Asst) inside FIT Symplicity (expires Dec 21)" },
+          { id: "d1_5", text: "Apply to J044 (Atrium Staffing Hybrid Sourcing/PD Assistant #411456, $30–$35/hr)" },
+          { id: "d1_6", text: "Send LinkedIn notes to ROW-260 (Jackie Choi, Catalyst Brands) and ROW-283 (Jingyi Wang, NYC Alliance)" }
+        ]
+      },
+      {
+        day: "Tue, Dec 8 — High-Pay Direct & Discreet Checks",
+        tasks: [
+          { id: "d2_1", text: "Inspect J043 (BCI Brands Associate TD, $70K–$80K) Workable form for permanent-status screening; email ROW-089 if flagged" },
+          { id: "d2_2", text: "Apply to J045 (IHL Group Women's Activewear Assoc Designer, $65K–$80K) & email hr@ihlgroup.com (ROW-263) for a VIDEO first screen (463 7th Ave overlap!)" },
+          { id: "d2_3", text: "Browser-verify & apply to Section 2 Lead #1: Victoria's Secret VSX ($66.7K–$85.8K)" },
+          { id: "d2_4", text: "Browser-verify & apply to Section 2 Lead #2 (Delta Galil Secaucus $28–$32/hr) & Lead #3 (PrideNow Swimwear $37.93–$40.69/hr)" }
+        ]
+      },
+      {
+        day: "Wed, Dec 9 — FIT Portal & Boutique Public Emails",
+        tasks: [
+          { id: "d3_1", text: "Log into FIT Symplicity to verify pay & >=20h/wk on H.I.S International (exp Dec 31), Loopini SS27 (exp Jan 3), Thibaut (exp Dec 20), and Nov 30 Design Assistant (exp Jan 10)" },
+          { id: "d3_2", text: "Email verified public inbox careers@petite-plume.com (ROW-277) with silk/cotton/linen standards & tech-pack PDF" },
+          { id: "d3_3", text: "Email verified public inbox hr@bollandbranch.com (ROW-276) for luxury home textiles PD/TD openings" }
+        ]
+      },
+      {
+        day: "Thu, Dec 10 — Section 2 Denim & Technical Sweep",
+        tasks: [
+          { id: "d4_1", text: "Browser-verify & apply to With Jéan Assoc TD ($55K–$75K) and One Step Up TD Specialist ($60K–$80K)" },
+          { id: "d4_2", text: "Browser-verify & apply to Macy's ON 34th ($56.3K–$93.7K), J.Crew Women's Denim, and Premier Brands Denim Bottoms ($60K)" },
+          { id: "d4_3", text: "Send targeted outreach to ROW-271 (Valeria Gutierrez, One Step Up), ROW-253 (Taslima Akhter, Macy's), and ROW-267 (Brooke Rybicki, Li & Fung)" }
+        ]
+      },
+      {
+        day: "Fri, Dec 11 — Agency & FIT Network Push",
+        tasks: [
+          { id: "d5_1", text: "Call/email Atrium Fashion desk referencing #411456 (J044), #413017 (J004), #413715 (J047), and #412884 (J048) together" },
+          { id: "d5_2", text: "Send FIT alumni/faculty notes to ROW-269 (Andjelija Ranick), ROW-270 (Katrina Michaels Pouris), and ROW-287 (Suzanne Cora)" }
+        ]
+      },
+      {
+        day: "Sat, Dec 12 — Remaining Band B/C & Luxury Outreach",
+        tasks: [
+          { id: "d6_1", text: "Apply to J046 (Premier Knitwear), J047 (Atrium #413715 — confirm >=20h/wk), J048 (Atrium #412884), and J049 (Golden Touch #4525214 — after J027 Cut & Sew)" },
+          { id: "d6_2", text: "Send LinkedIn outreach to ROW-266 (Dani Thompson, Christian Siriano), ROW-258 (Priyanka Reddy, KnitWell), and ROW-264 (Katie Peaslee, Bombas)" }
+        ]
+      },
+      {
+        day: "Sun, Dec 13 — 5-Day Follow-Ups & Next Sweep Prep",
+        tasks: [
+          { id: "d7_1", text: "Send Day-5/Day-7 follow-ups on Dec 7–8 applications & outreach messages" },
+          { id: "d7_2", text: "Retire closed roles (Dana-Co #12191696, J.McLaughlin #11257480) in tracker & queue Dec 14 Zone B NJ/LI + Q1 2027 sweep" }
+        ]
+      }
+    ];
+
+    const PRIORITY_STACK = [
+      { rank: 1, title: "J039 — Lucky Brand Women's Assistant Designer", meta: "Score 95 · Posted Dec 6 · $57.2K–$68.3K · Denim/Sportswear", note: "Pair with ROW-260 (Jackie Choi), ROW-261 & ROW-283" },
+      { rank: 2, title: "J040 — Premier Brands Wholesale Design Assistant", meta: "Score 94 · $55K–$60K · AppOne R_ID=7102038", note: "Portfolio-first; also verify Dec 3 Denim & Woven Bottoms ($60K)" },
+      { rank: 3, title: "J044 — Atrium Hybrid Sourcing/PD Assistant (#411456)", meta: "Score 91 · $30–$35/hr W-2 Hybrid · OPT Friendly", note: "Pitch together with J004 (#413017), J047 & J048" },
+      { rank: 4, title: "J041 — G-III Apparel Group Assistant Designer", meta: "Score 93 · $60K–$65K · 8 NYC H-1Bs", note: "Confirm active req status & message ROW-215 / ROW-216" },
+      { rank: 5, title: "J042 — Rare Editions Technical Design Asst", meta: "Score 92 · FIT Portal · Expires Dec 21, 2026", note: "Submit directly inside FIT Symplicity; verify pay >=$55K" },
+      { rank: 6, title: "J043 — BCI Brands Associate Technical Designer", meta: "Score 92 · $70K–$80K · Refreshed Dec 5", note: "Check Workable OPT screen first; email ROW-089 if flagged" },
+      { rank: 7, title: "J045 — IHL Group Activewear Associate Designer", meta: "Score 90 · $65K–$80K · FY25 H-1B Sponsor", note: "Email hr@ihlgroup.com (ROW-263) for video screen (463 7th Ave!)" },
+      { rank: 8, title: "Section 2 Top 6 Browser Checks", meta: "VSX ($66.7K–$85.8K), Delta Galil, PrideNow, With Jéan, One Step Up, Macy's", note: "Open direct ATS cards to confirm full JDs & apply" },
+      { rank: 9, title: "J046 (Premier Knitwear) & J049 (Golden Touch Kids TD)", meta: "Score 89 & 83 · $54.1K–$85K", note: "Apply to J049 only after Golden Touch Cut & Sew (J027)" }
+    ];
+
+    const H1B_DATA = [
+      { employer: "IHL Group", opt: "Neutral (463 7th Ave same-building alert)", evidence: "Active FY2025 NYC sponsor: Certified H-1B LCA I-200-25145-016406 (Oct 2025–Sep 2028, 463 7th Ave 3rd Fl) + FY2021 LCA I-200-21117-260771", prospect: "Possible / Uncertain", url: "https://www.h1bdata.info/details.php?id=i-200-25145-016406", label: "H1BData FY25" },
+      { employer: "Kith Retail LLC", opt: "Neutral", evidence: "Verified Brooklyn sponsor: 100% LCA & USCIS approval; last sponsored FY2024 ($140,000 median, 25 Kent Ave, Brooklyn); 0 LCAs FY2026 Q3", prospect: "Possible / Uncertain", url: "https://h1bgrader.com/h1b-sponsors/kith-retail-llc-ok85w4xrkd", label: "H1BGrader" },
+      { employer: "One Step Up LTD", opt: "Neutral", evidence: "Verified NYC PERM sponsor: Certified Green Card PERM (A-23121-35871, Operations Manager, New York, NY, $70,491, certified Jun 6, 2024)", prospect: "Possible / Uncertain", url: "https://h1bgrader.com/green-card/job-titles/operations-manager-560d4mrx08/perm/2024", label: "H1BGrader PERM" },
+      { employer: "LF Sourcing (Millwork) LLC (Li & Fung)", opt: "Neutral", evidence: "Verified NYC sponsor: NY H-1B LCA (Business Intelligence Analyst, $76,960)", prospect: "Possible / Uncertain", url: "https://h1bdata.info/index.php?em=&job=business+intelligence+analyst&city=new+york&year=", label: "H1BData" },
+      { employer: "Authentic Brands Group (ABG HR LLC)", opt: "Neutral", evidence: "Verified NYC sponsor: NY H-1B LCA I-200-22326-602247 ($155,000, New York, NY, Nov 21, 2022)", prospect: "Possible / Uncertain", url: "https://www.ellis.com/visa-sponsors/abg-hr-llc/h1b", label: "Ellis / DOL" },
+      { employer: "Lucky Brand Dungarees LLC", opt: "Neutral", evidence: "Historical LA H-1B LCA FY2020 ($60,000); now operated under Catalyst Brands in NYC", prospect: "Possible / Uncertain", url: "https://h1bdata.info/index.php?city=los+angeles&year=2020", label: "H1BData" },
+      { employer: "With Jéan USA LLC", opt: "Neutral", evidence: "Historical LA H-1B LCA FY2020 ($100,000)", prospect: "Possible / Uncertain", url: "https://h1bdata.info/index.php?city=los+angeles&year=2020", label: "H1BData" },
+      { employer: "Revolve Clothing (Eminent, Inc.)", opt: "Neutral", evidence: "6 historical CA H-1B LCAs ($78,795 median; FY2025 BI Analyst $83,000, Cerritos, CA)", prospect: "Possible / Uncertain", url: "https://h1bdata.info/index.php?em=eminent+inc+dba+revolve+clothing", label: "H1BData" },
+      { employer: "BCI Brands (fka Bernard Chaus, Inc.)", opt: "CAUTION — Verify OPT", evidence: "Predecessor Bernard Chaus INC indexed on H1BGrader FY2026 salaries, but live Workable Dresses app screens for permanent status (citizenship/PR)", prospect: "Uncertain (Verify OPT first)", url: "https://apply.workable.com/bci-brands/j/0EE0401E39/apply/", label: "Workable" },
+      { employer: "Alexia Admor / Veronica Beard / Iberia Fashion / Moret Group", opt: "Neutral", evidence: "No verified NYC apparel H-1B LCAs surfaced. (Note: 'Moret' records on h1bdata.info belong to unrelated VA/biotech HR contacts—excluded from Moret Group)", prospect: "Unknown", url: "https://h1bdata.info/details.php?id=i-200-21323-717260", label: "H1BData" }
+    ];
+
+    const REVERIFIED_DATA = [
+      { id: "J004", role: "Atrium Staffing — Associate Technical Designers (#413017)", status: "Confirmed live directly on Atrium (clears Manual Queue M-1; posted Nov 19, $26–$31/hr, AAS preferred)", url: "https://www.atriumstaff.com/job-orders/413017/" },
+      { id: "J011", role: "Steve Madden — Product Development Assistant, Almost Famous", status: "Confirmed live on Built In NYC (#12187586)", url: "https://www.builtinnyc.com/job/product-development-assistant-almost-famous-nyc/12187586" },
+      { id: "J012", role: "Dana-Co LLC — Design Assistant", status: "Confirmed live on Built In NYC (#12193365)", url: "https://www.builtinnyc.com/job/design-assistant/12193365" },
+      { id: "J018", role: "Atrium Staffing — Product Development Assistant (#412880)", status: "Confirmed live directly on Atrium (posted Nov 17, $25–$30/hr)", url: "https://www.atriumstaff.com/job-orders/412880/" },
+      { id: "J027", role: "Golden Touch Group — Assistant Technical Designer – Cut & Sew", status: "Confirmed live directly on Paylocity (4629058, $63K–$75K, Hybrid 4/1)", url: "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4629058" },
+      { id: "J034", role: "Haddad Brands — Assistant Designer", status: "Confirmed live on Built In NYC (#11596753) & FashionJobs (12006694)", url: "https://www.builtinnyc.com/job/assistant-designer/11596753" },
+      { id: "J035", role: "G-III Apparel Group — Production Assistant, Handbags", status: "Confirmed live on Built In NYC (#11706122, $55K–$65K)", url: "https://www.builtinnyc.com/job/production-assistant-handbags/11706122" },
+      { id: "J036", role: "Haddad Brands — Assistant Technical Designer", status: "Confirmed live on Built In NYC (#11938345)", url: "https://www.builtinnyc.com/job/assistant-technical-designer/11938345" },
+      { id: "J037", role: "BCI Brands — Product Development Assistant", status: "Confirmed refreshed 5d ago on Workable (A8C6087420) & 3h ago on Built In NYC (#12724087) — verify OPT on Workable!", url: "https://apply.workable.com/bci-brands/j/A8C6087420" }
+    ];
+
+    const EXCLUSIONS_DATA = [
+      { cat: "OPT", entity: "BCI Brands — Assistant Designer, Dresses (0EE0401E39)", reason: "OPT Hard Gate: Workable form asks if legal U.S. work auth is 'based on permanent status (USA citizenship or permanent residency)'" },
+      { cat: "Closed", entity: "Dana-Co — Associate Designer, Intimates & Sleepwear (#12191696)", reason: "Confirmed Closed: Built In NYC confirms removed Nov 12, 2026" },
+      { cat: "Closed", entity: "J.McLaughlin — Assistant CAD Designer (#11257480, Brooklyn)", reason: "Confirmed Closed / Stale: Removed Nov 20, 2026 on Built In NYC; Indeed 30+ days ago" },
+      { cat: "Score", entity: "Atrium Staffing — Sample Assistants (#412999, $20–$25/hr)", reason: "Score 79/100 (<80): -5 penalty for $20/hr floor (<$22/hr) drops final score to 79" },
+      { cat: "Score", entity: "RSVLTS, LLC — Production Coordinator (Hoboken, $23–$29/hr)", reason: "Score 70/100 (<80): CareerBuilder 30+ days ago (-10 staleness penalty) + men's/unisex category" },
+      { cat: "Seniority", entity: "Diane Gilman Jeans — Tech Design Associate (4+ yrs)", reason: "Seniority Hard Gate: Requires 4+ years experience" },
+      { cat: "Seniority", entity: "Hop Lun US — Technical Designer Activewear (5+ yrs)", reason: "Seniority Hard Gate: Requires 5+ years experience" },
+      { cat: "Seniority", entity: "Hill House Home — Technical Designer (5+ yrs)", reason: "Seniority Hard Gate: Requires 5+ years experience" },
+      { cat: "Seniority", entity: "Delta Galil — Senior Technical Designer Activewear", reason: "Seniority Hard Gate: Senior level role" },
+      { cat: "Seniority", entity: "Atrium Staffing — Product Development Manager (#413018)", reason: "Seniority Hard Gate: Manager level" },
+      { cat: "Seniority", entity: "Atrium Staffing — Women's Sportswear Designer (#413239, 5+ yrs)", reason: "Seniority Hard Gate: Requires 5+ years experience" },
+      { cat: "Seniority", entity: "Golden Touch Group — Associate TD Juniors (3–5 yrs)", reason: "Seniority Hard Gate: Requires 3–5 years experience" },
+      { cat: "Seniority", entity: "Norma Kamali — Sample Maker (Senior)", reason: "Seniority Hard Gate: Senior level role" },
+      { cat: "Unpaid", entity: "KHAITE — Spring 2027 TD/PD Intern", reason: "Unpaid / Credit-Only: Explicitly unpaid for college credit only (cannot maintain OPT)" },
+      { cat: "Unpaid", entity: "LAPOINTE — PR Intern", reason: "Unpaid / Non-Apparel: Unpaid PR internship" },
+      { cat: "Unpaid", entity: "Britt Theodora — Fashion Closet Intern", reason: "Unpaid / Credit-Only: Unpaid styling closet internship" },
+      { cat: "Unpaid", entity: "Kravet — Interior / CGI / Sales Roles", reason: "Non-Apparel Gate: Home/interior furnishings & sales scope" },
+      { cat: "Geography", entity: "Fabletics — Technical Designer Bras & Seamless (LA)", reason: "Geography Hard Gate: Located in Los Angeles, CA (outside 90-min NYC commute)" },
+      { cat: "Geography", entity: "Tecovas — Assistant Designer Accessories (Austin, TX)", reason: "Geography Hard Gate: Located in Austin, TX (outside 90-min NYC commute)" }
+    ];
+
+    const STORAGE_KEY = "nyc_fashion_opt_dec6_state_v1";
+    let appState = {
+      activeTab: "overview",
+      selectedJobId: "J039",
+      bandFilter: "ALL",
+      jobTypeFilter: "ALL",
+      jobSearch: "",
+      leadCatFilter: "ALL",
+      leadSearch: "",
+      contactTypeFilter: "ALL",
+      contactSearch: "",
+      exclusionFilter: "ALL",
+      appliedJobs: {},
+      checkedLeads: {},
+      sentContacts: {},
+      playbookChecks: {}
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = { ...appState, ...parsed };
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+      updateHeaderProgress();
+    }
+
+    function resetProgress() {
+      appState.appliedJobs = {};
+      appState.checkedLeads = {};
+      appState.sentContacts = {};
+      appState.playbookChecks = {};
+      saveState();
+      renderJobsList();
+      renderJobDossier();
+      renderLeadsTable();
+      renderContactsTable();
+      renderPlaybook();
+      showToast("Saved checklist progress reset.");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastBanner");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2200);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(label || "Copied to clipboard!"));
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(label || "Copied to clipboard!");
+      }
+    }
+
+    function updateHeaderProgress() {
+      const appliedCount = Object.values(appState.appliedJobs).filter(Boolean).length;
+      document.getElementById("headerProgressBadge").textContent = `${appliedCount} / 11 New Jobs Applied`;
+    }
+
+    function switchTab(tabName) {
+      appState.activeTab = tabName;
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+      const target = document.getElementById(`tab-${tabName}`);
+      if (target) target.classList.remove("hidden");
+      document.querySelectorAll(".nav-pill").forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.add("active");
+        } else {
+          btn.classList.remove("active");
+        }
+      });
+    }
+
+    function jumpToContact(rowId) {
+      switchTab("outreach");
+      appState.contactTypeFilter = "ALL";
+      appState.contactSearch = rowId;
+      document.getElementById("contactSearchInput").value = rowId;
+      document.querySelectorAll(".ctype-filter").forEach(b => {
+        b.className = b.dataset.ctype === "ALL"
+          ? "ctype-filter px-2.5 py-1 rounded text-xs font-semibold bg-[#2C3E50] text-white"
+          : "ctype-filter px-2.5 py-1 rounded text-xs font-semibold bg-[#F4F0E8] text-stone-700 hover:bg-stone-200";
+      });
+      renderContactsTable();
+    }
+
+    function jumpToJob(jobId) {
+      const exists = JOBS_DATA.find(j => j.id === jobId);
+      if (!exists) {
+        showToast(`${jobId} is from your Dec 3 baseline tracker.`);
+        return;
+      }
+      switchTab("jobs");
+      appState.selectedJobId = jobId;
+      appState.bandFilter = "ALL";
+      appState.jobTypeFilter = "ALL";
+      appState.jobSearch = "";
+      document.getElementById("jobSearchInput").value = "";
+      document.getElementById("jobTypeFilter").value = "ALL";
+      renderJobsList();
+      renderJobDossier();
+    }
+
+    function getBandBadgeClass(band) {
+      if (band === "A") return "bg-[#E6F2EE] text-[#265C4B] border-[#C3DFD6]";
+      if (band === "B") return "bg-[#FDF8EE] text-[#9A6715] border-[#EAD6AA]";
+      return "bg-[#F3F6FA] text-[#2C3E50] border-[#C8D6E5]";
+    }
+
+    function renderJobsList() {
+      const container = document.getElementById("jobsListContainer");
+      const q = appState.jobSearch.toLowerCase().trim();
+      const filtered = JOBS_DATA.filter(j => {
+        if (appState.bandFilter !== "ALL" && j.band !== appState.bandFilter) return false;
+        if (appState.jobTypeFilter !== "ALL" && j.typeGroup !== appState.jobTypeFilter) return false;
+        if (q) {
+          const blob = `${j.id} ${j.company} ${j.title} ${j.verbatim} ${j.payDisplay}`.toLowerCase();
+          if (!blob.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card-surface rounded-xl p-6 text-center text-xs text-stone-500">No verified roles match your current filter.</div>`;
+        return;
+      }
+
+      if (!filtered.some(j => j.id === appState.selectedJobId)) {
+        appState.selectedJobId = filtered[0].id;
+      }
+
+      container.innerHTML = filtered.map(job => {
+        const isSelected = job.id === appState.selectedJobId;
+        const isApplied = !!appState.appliedJobs[job.id];
+        return `
+          <div onclick="selectJob('${job.id}')" class="cursor-pointer rounded-xl p-4 transition border ${isSelected ? "bg-[#F4F0E8] border-[#2C3E50] shadow-sm" : "bg-white border-[#E6E0D6] hover:border-stone-400"}">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold px-2 py-0.5 rounded border ${getBandBadgeClass(job.band)}">${job.id} &bull; ${job.score} (${job.band})</span>
+                <span class="text-[11px] font-medium text-stone-500">${job.model}</span>
+              </div>
+              <label onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-stone-600 cursor-pointer">
+                <input type="checkbox" ${isApplied ? "checked" : ""} onchange="toggleJobApplied('${job.id}')" class="rounded text-[#265C4B] focus:ring-0" />
+                <span>${isApplied ? "Applied" : "Mark Applied"}</span>
+              </label>
+            </div>
+            <h3 class="mt-2 font-bold text-sm text-[#1F2421]">${job.title}</h3>
+            <div class="text-xs font-medium text-stone-700 mt-0.5">${job.company}</div>
+            <div class="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-stone-600">
+              <span class="font-semibold text-[#2C3E50]">${job.payDisplay}</span>
+              <span>${job.zone}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectJob(id) {
+      appState.selectedJobId = id;
+      renderJobsList();
+      renderJobDossier();
+    }
+
+    function toggleJobApplied(id) {
+      appState.appliedJobs[id] = !appState.appliedJobs[id];
+      saveState();
+      renderJobsList();
+      renderJobDossier();
+    }
+
+    function renderJobDossier() {
+      const panel = document.getElementById("jobDossierPanel");
+      const job = JOBS_DATA.find(j => j.id === appState.selectedJobId) || JOBS_DATA[0];
+      const isApplied = !!appState.appliedJobs[job.id];
+      const contactsHtml = job.linkedContacts.length
+        ? job.linkedContacts.map(cid => `<button onclick="jumpToContact('${cid}')" class="px-2 py-0.5 rounded bg-[#EFECE6] hover:bg-[#2C3E50] hover:text-white text-[#2C3E50] font-semibold text-xs transition">${cid} &#8599;</button>`).join(" ")
+        : `<span class="text-xs text-stone-400">None linked yet</span>`;
+
+      panel.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[#E6E0D6]">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded border ${getBandBadgeClass(job.band)}">${job.id} &bull; Score ${job.score}/100 (Band ${job.band})</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-stone-100 text-stone-700 font-medium">${job.tier} &bull; ${job.model}</span>
+              <span class="text-xs text-stone-500">${job.posted}</span>
+            </div>
+            <h3 class="mt-2 text-lg sm:text-xl font-bold text-[#1F2421]">${job.title}</h3>
+            <p class="text-sm font-semibold text-[#2C3E50]">${job.company} &bull; <span class="font-normal text-stone-600">${job.zone}</span></p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="toggleJobApplied('${job.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${isApplied ? "bg-[#E6F2EE] text-[#265C4B] border-[#C3DFD6]" : "bg-white text-stone-700 border-[#DED7CA] hover:bg-stone-50"}">
+              ${isApplied ? "&#10003; Applied" : "Mark Applied"}
+            </button>
+            <a href="${job.url}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#2C3E50] hover:bg-[#1E2B37] text-white transition">
+              Open ${job.sourceLabel} &#8599;
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-4 text-xs">
+          <div class="subtle-surface rounded-lg p-3">
+            <div class="text-stone-500 font-medium">Annualized Pay</div>
+            <div class="font-bold text-stone-900 mt-0.5">${job.payDisplay}</div>
+          </div>
+          <div class="subtle-surface rounded-lg p-3">
+            <div class="text-stone-500 font-medium">OPT &amp; AAS Eligibility</div>
+            <div class="font-bold text-stone-900 mt-0.5">${job.optStatus} &bull; ${job.aasStatus}</div>
+          </div>
+          <div class="subtle-surface rounded-lg p-3">
+            <div class="text-stone-500 font-medium">Linked Outreach Contacts</div>
+            <div class="mt-1 flex flex-wrap gap-1">${contactsHtml}</div>
+          </div>
+        </div>
+
+        <div class="space-y-4 text-xs">
+          <div>
+            <div class="font-bold uppercase tracking-wider text-stone-500 mb-1">Rubric Score Breakdown</div>
+            <div class="px-3 py-2 rounded-lg bg-[#FAF8F5] border border-[#E6E0D6] font-mono text-[11px] text-stone-800">${job.breakdown}</div>
+          </div>
+
+          <div>
+            <div class="font-bold uppercase tracking-wider text-stone-500 mb-1">Verbatim Job Text Evidence</div>
+            <blockquote class="px-3.5 py-2.5 rounded-lg bg-[#FAF8F5] border-l-4 border-[#2C3E50] text-stone-700 italic leading-relaxed">
+              ${job.verbatim}
+            </blockquote>
+          </div>
+
+          <div>
+            <div class="font-bold uppercase tracking-wider text-[#B85D3B] mb-1">Gaps, Warnings &amp; Tailoring Strategy</div>
+            <p class="text-stone-700 leading-relaxed">${job.gapsAndStrategy}</p>
+          </div>
+
+          <div class="rounded-xl p-4 bg-[#F4F0E8] border border-[#DED7CA]">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-bold uppercase tracking-wider text-[#2C3E50]">Tailored Outreach Pitch (OPT-Compliant)</span>
+              <button onclick="copyText(JOBS_DATA.find(x => x.id === '${job.id}').pitch, 'Copied ${job.id} outreach pitch!')" class="px-2.5 py-1 rounded bg-[#2C3E50] hover:bg-[#1E2B37] text-white font-semibold text-[11px] transition">
+                Copy Pitch
+              </button>
+            </div>
+            <p class="text-stone-800 leading-relaxed">${job.pitch}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLeadsTable() {
+      const tbody = document.getElementById("leadsTableBody");
+      const q = appState.leadSearch.toLowerCase().trim();
+      const filtered = LEADS_DATA.filter(l => {
+        if (appState.leadCatFilter !== "ALL" && l.group !== appState.leadCatFilter) return false;
+        if (q) {
+          const blob = `${l.company} ${l.role} ${l.pay} ${l.zone} ${l.notes}`.toLowerCase();
+          if (!blob.includes(q)) return false;
+        }
+        return true;
+      });
+
+      tbody.innerHTML = filtered.map(l => {
+        const checked = !!appState.checkedLeads[l.num];
+        const badge = l.group === "FIT_PT"
+          ? `<span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 font-semibold">FIT / PT</span>`
+          : `<span class="px-2 py-0.5 rounded bg-stone-100 text-stone-700 font-semibold">FT / Hyb</span>`;
+        return `
+          <tr class="${checked ? "bg-[#F7FBF9] text-stone-500" : "hover:bg-[#FAF8F5]"}">
+            <td class="px-3 py-3">
+              <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleLead(${l.num})" class="rounded text-[#265C4B]" />
+            </td>
+            <td class="px-3 py-3 whitespace-nowrap">
+              <span class="font-bold text-stone-800 mr-1">#${l.num}</span> ${badge}
+            </td>
+            <td class="px-3 py-3">
+              <div class="font-bold text-stone-900">${l.company}</div>
+              <div class="text-stone-700">${l.role}</div>
+            </td>
+            <td class="px-3 py-3 font-medium text-stone-800 whitespace-nowrap">${l.pay}</td>
+            <td class="px-3 py-3 text-stone-600 whitespace-nowrap">${l.zone}</td>
+            <td class="px-3 py-3 text-stone-700 max-w-xs">${l.notes}</td>
+            <td class="px-3 py-3 text-right whitespace-nowrap">
+              <a href="${l.url}" target="_blank" rel="noopener noreferrer" class="inline-block px-2.5 py-1 rounded bg-[#2C3E50] hover:bg-[#1E2B37] text-white font-semibold">
+                ${l.label} &#8599;
+              </a>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function toggleLead(num) {
+      appState.checkedLeads[num] = !appState.checkedLeads[num];
+      saveState();
+      renderLeadsTable();
+    }
+
+    function renderUniversalTemplates() {
+      const grid = document.getElementById("universalTemplatesGrid");
+      grid.innerHTML = UNIVERSAL_TEMPLATES.map((t, idx) => `
+        <div class="subtle-surface rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-bold text-xs text-[#1F2421]">${t.title}</h4>
+              <span class="text-[11px] text-stone-500">${t.meta}</span>
+            </div>
+            <pre class="mt-2 whitespace-pre-wrap font-sans text-xs text-stone-700 bg-white p-3 rounded-lg border border-[#E6E0D6] leading-relaxed">${t.text}</pre>
+          </div>
+          <button onclick="copyText(UNIVERSAL_TEMPLATES[${idx}].text, 'Copied ${t.title}!')" class="w-full py-1.5 rounded-lg bg-[#2C3E50] hover:bg-[#1E2B37] text-white text-xs font-semibold transition">
+            Copy Template
+          </button>
+        </div>
+      `).join("");
+    }
+
+    function initCustomScripts() {
+      const sel = document.getElementById("scriptSelector");
+      sel.innerHTML = CUSTOM_SCRIPTS.map((s, idx) => `<option value="${idx}">${s.label}</option>`).join("");
+      sel.addEventListener("change", () => renderCustomScript(Number(sel.value)));
+      renderCustomScript(0);
+    }
+
+    function renderCustomScript(idx) {
+      const item = CUSTOM_SCRIPTS[idx] || CUSTOM_SCRIPTS[0];
+      const container = document.getElementById("customScriptDisplay");
+      container.innerHTML = `
+        <div class="subtle-surface rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-[#2C3E50]">Initial Cold Note (&lt;110 words)</span>
+            <button onclick="copyText('Subject: ' + CUSTOM_SCRIPTS[${idx}].subject + '\\n\\n' + CUSTOM_SCRIPTS[${idx}].cold, 'Copied cold outreach note!')" class="px-2.5 py-1 rounded bg-[#2C3E50] text-white text-[11px] font-semibold">
+              Copy Cold Note
+            </button>
+          </div>
+          <div class="text-[11px] font-semibold text-stone-600">Subject: ${item.subject}</div>
+          <p class="text-xs text-stone-800 bg-white p-3 rounded-lg border border-[#E6E0D6] leading-relaxed">${item.cold}</p>
+        </div>
+
+        <div class="subtle-surface rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-[#265C4B]">Day-7 Follow-Up (&lt;60 words)</span>
+            <button onclick="copyText(CUSTOM_SCRIPTS[${idx}].followup, 'Copied Day-7 follow-up!')" class="px-2.5 py-1 rounded bg-[#265C4B] text-white text-[11px] font-semibold">
+              Copy Follow-Up
+            </button>
+          </div>
+          <div class="text-[11px] font-semibold text-stone-600">Send 7 days after initial note</div>
+          <p class="text-xs text-stone-800 bg-white p-3 rounded-lg border border-[#E6E0D6] leading-relaxed">${item.followup}</p>
+        </div>
+      `;
+    }
+
+    function renderContactsTable() {
+      const tbody = document.getElementById("contactsTableBody");
+      const q = appState.contactSearch.toLowerCase().trim();
+      const filtered = CONTACTS_DATA.filter(c => {
+        if (appState.contactTypeFilter === "Hiring manager" && !c.type.includes("Hiring manager")) return false;
+        if (appState.contactTypeFilter === "FIT" && !c.type.includes("FIT")) return false;
+        if (appState.contactTypeFilter === "Company inbox" && c.type !== "Company inbox") return false;
+        if (appState.contactTypeFilter === "LinkedJob" && c.jobs.length === 0) return false;
+        if (q) {
+          const blob = `${c.row} ${c.company} ${c.name} ${c.title} ${c.hook} ${c.jobs.join(" ")}`.toLowerCase();
+          if (!blob.includes(q)) return false;
+        }
+        return true;
+      });
+
+      tbody.innerHTML = filtered.map(c => {
+        const sent = !!appState.sentContacts[c.row];
+        const jobsHtml = c.jobs.length
+          ? c.jobs.map(jid => `<button onclick="jumpToJob('${jid}')" class="px-1.5 py-0.5 rounded bg-[#EFECE6] hover:bg-[#2C3E50] hover:text-white font-semibold text-[#2C3E50] transition">${jid}</button>`).join(" ")
+          : `<span class="text-stone-400">&mdash;</span>`;
+        return `
+          <tr class="${sent ? "bg-[#F7FBF9] text-stone-500" : "hover:bg-[#FAF8F5]"}">
+            <td class="px-3 py-2.5">
+              <input type="checkbox" ${sent ? "checked" : ""} onchange="toggleContactSent('${c.row}')" class="rounded text-[#265C4B]" />
+            </td>
+            <td class="px-3 py-2.5 whitespace-nowrap">
+              <span class="font-bold text-stone-900">${c.row}</span>
+              <span class="ml-1 px-1.5 py-0.5 rounded border text-[11px] font-semibold ${getBandBadgeClass(c.band)}">${c.score} (${c.band})</span>
+            </td>
+            <td class="px-3 py-2.5 font-semibold text-stone-900">${c.company}</td>
+            <td class="px-3 py-2.5">
+              <div class="font-bold text-stone-900">${c.name}</div>
+              <div class="text-stone-600">${c.title}</div>
+            </td>
+            <td class="px-3 py-2.5 whitespace-nowrap">
+              <div class="text-stone-700 font-medium">${c.type}</div>
+              <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="text-[#B85D3B] hover:underline font-semibold">${c.channel} &#8599;</a>
+            </td>
+            <td class="px-3 py-2.5 text-stone-700 max-w-xs">${c.hook}</td>
+            <td class="px-3 py-2.5 whitespace-nowrap">${jobsHtml}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function toggleContactSent(rowId) {
+      appState.sentContacts[rowId] = !appState.sentContacts[rowId];
+      saveState();
+      renderContactsTable();
+    }
+
+    function renderPlaybook() {
+      const daysContainer = document.getElementById("playbookDaysContainer");
+      daysContainer.innerHTML = PLAYBOOK_DAYS.map(d => {
+        const completed = d.tasks.filter(t => appState.playbookChecks[t.id]).length;
+        return `
+          <div class="card-surface rounded-xl p-4 shadow-sm">
+            <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-[#EFECE6]">
+              <h3 class="font-bold text-sm text-[#1F2421]">${d.day}</h3>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded ${completed === d.tasks.length ? "bg-[#E6F2EE] text-[#265C4B]" : "bg-stone-100 text-stone-600"}">
+                ${completed}/${d.tasks.length} Done
+              </span>
+            </div>
+            <div class="mt-2.5 space-y-2">
+              ${d.tasks.map(t => {
+                const isDone = !!appState.playbookChecks[t.id];
+                return `
+                  <label class="flex items-start gap-2.5 text-xs cursor-pointer p-1.5 rounded hover:bg-[#FAF8F5]">
+                    <input type="checkbox" ${isDone ? "checked" : ""} onchange="togglePlaybookTask('${t.id}')" class="mt-0.5 rounded text-[#265C4B]" />
+                    <span class="${isDone ? "line-through text-stone-400" : "text-stone-800 leading-relaxed"}">${t.text}</span>
+                  </label>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const stackList = document.getElementById("priorityStackList");
+      stackList.innerHTML = PRIORITY_STACK.map(s => `
+        <li class="p-2.5 rounded-lg bg-[#FAF8F5] border border-[#E6E0D6]">
+          <div class="flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-[#2C3E50] text-white font-bold text-[11px] flex items-center justify-center shrink-0">${s.rank}</span>
+            <span class="font-bold text-stone-900">${s.title}</span>
+          </div>
+          <div class="mt-1 pl-7 text-[11px] font-semibold text-[#B85D3B]">${s.meta}</div>
+          <div class="mt-0.5 pl-7 text-[11px] text-stone-600">${s.note}</div>
+        </li>
+      `).join("");
+    }
+
+    function togglePlaybookTask(id) {
+      appState.playbookChecks[id] = !appState.playbookChecks[id];
+      saveState();
+      renderPlaybook();
+    }
+
+    function renderComplianceAndAudit() {
+      const h1bBody = document.getElementById("h1bTableBody");
+      h1bBody.innerHTML = H1B_DATA.map(row => {
+        const isWarn = row.opt.includes("CAUTION") || row.opt.includes("463");
+        return `
+          <tr class="hover:bg-[#FAF8F5]">
+            <td class="px-4 py-3 font-bold text-stone-900">${row.employer}</td>
+            <td class="px-4 py-3">
+              <span class="px-2 py-0.5 rounded text-[11px] font-semibold ${isWarn ? "bg-amber-50 text-amber-900 border border-amber-200" : "bg-stone-100 text-stone-700"}">
+                ${row.opt}
+              </span>
+            </td>
+            <td class="px-4 py-3 text-stone-700 max-w-md leading-relaxed">${row.evidence}</td>
+            <td class="px-4 py-3 text-stone-600 whitespace-nowrap">${row.prospect}</td>
+            <td class="px-4 py-3 text-right whitespace-nowrap">
+              <a href="${row.url}" target="_blank" rel="noopener noreferrer" class="text-[#2C3E50] hover:underline font-semibold">${row.label} &#8599;</a>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      const revList = document.getElementById("reverifiedList");
+      revList.innerHTML = REVERIFIED_DATA.map(r => `
+        <div class="p-3.5 text-xs flex items-start justify-between gap-3 hover:bg-[#FAF8F5]">
+          <div>
+            <span class="font-bold text-[#265C4B] mr-1">${r.id}</span>
+            <span class="font-bold text-stone-900">${r.role}</span>
+            <p class="mt-1 text-stone-600">${r.status}</p>
+          </div>
+          <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-1 rounded bg-stone-100 hover:bg-stone-200 text-stone-800 font-semibold">
+            Verify &#8599;
+          </a>
+        </div>
+      `).join("");
+
+      renderExclusionsList();
+    }
+
+    function renderExclusionsList() {
+      const list = document.getElementById("exclusionsList");
+      const filtered = EXCLUSIONS_DATA.filter(e => appState.exclusionFilter === "ALL" || e.cat === appState.exclusionFilter);
+      list.innerHTML = filtered.map(e => `
+        <div class="p-3.5 text-xs hover:bg-[#FAF8F5]">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-stone-900">${e.entity}</span>
+            <span class="px-2 py-0.5 rounded bg-rose-50 text-rose-800 border border-rose-200 text-[10px] font-bold uppercase">${e.cat}</span>
+          </div>
+          <p class="mt-1 text-stone-600">${e.reason}</p>
+        </div>
+      `).join("");
+    }
+
+    function wrapChartLabel(str) {
+      if (str.length <= 16) return str;
+      const words = str.split(" ");
+      const lines = [];
+      let current = "";
+      words.forEach(w => {
+        if ((current + " " + w).trim().length <= 16) {
+          current = (current + " " + w).trim();
+        } else {
+          if (current) lines.push(current);
+          current = w;
+        }
+      });
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    function renderCharts() {
+      const scoreCtx = document.getElementById("scoreChart").getContext("2d");
+      new Chart(scoreCtx, {
+        type: "bar",
+        data: {
+          labels: JOBS_DATA.map(j => wrapChartLabel(`${j.id} ${j.company.split("(")[0].trim()}`)),
+          datasets: [{
+            label: "Rubric Score (/100)",
+            data: JOBS_DATA.map(j => j.score),
+            backgroundColor: JOBS_DATA.map(j => j.band === "A" ? "#3D7A68" : (j.band === "B" ? "#C28B30" : "#5D6D7E")),
+            borderRadius: 4
+          }]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { min: 75, max: 100, grid: { color: "#EFECE6" }, ticks: { font: { size: 10 } } },
+            y: { grid: { display: false }, ticks: { font: { size: 10 } } }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                title: (items) => {
+                  const j = JOBS_DATA[items[0].dataIndex];
+                  return `${j.id}: ${j.company}`;
+                },
+                label: (ctx) => {
+                  const j = JOBS_DATA[ctx.dataIndex];
+                  return `Score: ${j.score}/100 (Band ${j.band}) — ${j.title}`;
+                }
+              }
+            }
+          }
+        }
+      });
+
+      const payJobs = JOBS_DATA.filter(j => j.payMin !== null);
+      const payCtx = document.getElementById("payChart").getContext("2d");
+      new Chart(payCtx, {
+        type: "bar",
+        data: {
+          labels: payJobs.map(j => wrapChartLabel(`${j.id} ${j.company.split("(")[0].trim()}`)),
+          datasets: [{
+            label: "Annualized Pay Range ($K)",
+            data: payJobs.map(j => [j.payMin, j.payMax]),
+            backgroundColor: payJobs.map(j => j.payMax >= 65 ? "#2C3E50" : "#B85D3B"),
+            borderRadius: 4
+          }]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { min: 40, max: 90, title: { display: true, text: "$K / Year (Annualized)", font: { size: 10 } }, grid: { color: "#EFECE6" }, ticks: { font: { size: 10 } } },
+            y: { grid: { display: false }, ticks: { font: { size: 10 } } }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                title: (items) => {
+                  const j = payJobs[items[0].dataIndex];
+                  return `${j.id}: ${j.company}`;
+                },
+                label: (ctx) => {
+                  const j = payJobs[ctx.dataIndex];
+                  return `Pay: ${j.payDisplay}`;
+                }
+              }
+            }
+          }
+        }
+      });
+
+      const auditCtx = document.getElementById("auditChart").getContext("2d");
+      new Chart(auditCtx, {
+        type: "doughnut",
+        data: {
+          labels: [
+            "Verified Added (11)",
+            "1-Click Lead Queue (20)",
+            "Live Duplicates Merged (9)",
+            "Closed / Hard-Gated (19)"
+          ],
+          datasets: [{
+            data: [11, 20, 9, 19],
+            backgroundColor: ["#3D7A68", "#C28B30", "#2C3E50", "#B85D3B"],
+            borderWidth: 2,
+            borderColor: "#FFFFFF"
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: "60%",
+          plugins: {
+            legend: { position: "bottom", labels: { boxWidth: 11, font: { size: 10 } } },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.label}: ${Math.round((ctx.parsed / 59) * 100)}% of 59 reviewed`
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function bindEvents() {
+      document.querySelectorAll(".nav-pill").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      document.querySelectorAll(".band-filter").forEach(btn => {
+        btn.addEventListener("click", () => {
+          appState.bandFilter = btn.dataset.band;
+          document.querySelectorAll(".band-filter").forEach(b => {
+            b.className = b === btn
+              ? "band-filter px-3 py-1 rounded-md text-xs font-semibold bg-[#2C3E50] text-white"
+              : "band-filter px-3 py-1 rounded-md text-xs font-semibold bg-[#F4F0E8] text-stone-700 hover:bg-stone-200";
+          });
+          renderJobsList();
+          renderJobDossier();
+        });
+      });
+
+      document.getElementById("jobTypeFilter").addEventListener("change", (e) => {
+        appState.jobTypeFilter = e.target.value;
+        renderJobsList();
+        renderJobDossier();
+      });
+
+      document.getElementById("jobSearchInput").addEventListener("input", (e) => {
+        appState.jobSearch = e.target.value;
+        renderJobsList();
+        renderJobDossier();
+      });
+
+      document.querySelectorAll(".lead-filter").forEach(btn => {
+        btn.addEventListener("click", () => {
+          appState.leadCatFilter = btn.dataset.leadcat;
+          document.querySelectorAll(".lead-filter").forEach(b => {
+            b.className = b === btn
+              ? "lead-filter px-3 py-1 rounded-md text-xs font-semibold bg-[#2C3E50] text-white"
+              : "lead-filter px-3 py-1 rounded-md text-xs font-semibold bg-[#F4F0E8] text-stone-700 hover:bg-stone-200";
+          });
+          renderLeadsTable();
+        });
+      });
+
+      document.getElementById("leadSearchInput").addEventListener("input", (e) => {
+        appState.leadSearch = e.target.value;
+        renderLeadsTable();
+      });
+
+      document.querySelectorAll(".ctype-filter").forEach(btn => {
+        btn.addEventListener("click", () => {
+          appState.contactTypeFilter = btn.dataset.ctype;
+          document.querySelectorAll(".ctype-filter").forEach(b => {
+            b.className = b === btn
+              ? "ctype-filter px-2.5 py-1 rounded text-xs font-semibold bg-[#2C3E50] text-white"
+              : "ctype-filter px-2.5 py-1 rounded text-xs font-semibold bg-[#F4F0E8] text-stone-700 hover:bg-stone-200";
+          });
+          renderContactsTable();
+        });
+      });
+
+      document.getElementById("contactSearchInput").addEventListener("input", (e) => {
+        appState.contactSearch = e.target.value;
+        renderContactsTable();
+      });
+
+      document.getElementById("exclusionFilter").addEventListener("change", (e) => {
+        appState.exclusionFilter = e.target.value;
+        renderExclusionsList();
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      updateHeaderProgress();
+      bindEvents();
+      renderCharts();
+      renderJobsList();
+      renderJobDossier();
+      renderLeadsTable();
+      renderUniversalTemplates();
+      initCustomScripts();
+      renderContactsTable();
+      renderPlaybook();
+      renderComplianceAndAudit();
+    });
+  </script>
+</body>
+</html>
